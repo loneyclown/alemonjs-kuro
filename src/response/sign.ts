@@ -35,13 +35,13 @@ async function signToday(uid: string, cookie: string, owner: string, calendar: S
 
   if (confirmed.success && (confirmed.data?.isSigIn ?? confirmed.data?.hasSignIn) === true) {
     if (result.success) {
-      return '签到成功，发送 #mc签到日历 查看记录。';
+      return '签到成功，发送 /mc签到日历 查看记录。';
     }
 
-    return '今日已签到，发送 #mc签到日历 查看记录。';
+    return '今日已签到，发送 /mc签到日历 查看记录。';
   }
   if (result.success || result.code === -999 || result.code === 1511) {
-    return '暂未确认签到结果，请发送 #mc签到日历 核对。';
+    return '暂未确认签到结果，请发送 /mc签到日历 核对。';
   }
 
   return `库街区拒绝了签到请求（${result.code}），请在库街区检查签到和登录状态。`;
@@ -63,7 +63,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    await sendText(event, '请先登录：#mc登录', 'credentials');
+    await sendText(event, '请先登录：/mc登录', 'credentials');
 
     return;
   }
@@ -71,7 +71,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    await sendText(event, '未添加Token或Token已失效，请私聊发送 #mc登录', 'credentials');
+    await sendText(event, '未添加Token或Token已失效，请私聊发送 /mc登录', 'credentials');
 
     return;
   }

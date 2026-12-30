@@ -52,7 +52,7 @@ export default async (e: EventsEnum) => {
     }
 
     // 默认提示
-    await sendText(event, '绑定指令用法:\n#mc绑定123456789\n#mc切换123456789\n#mc解绑123456789\n#mc查看', 'account');
+    await sendText(event, '绑定指令用法:\n/mc绑定123456789\n/mc切换123456789\n/mc解绑123456789\n/mc查看', 'account');
   } catch (err) {
     await sendText(event, `绑定操作出错: ${err instanceof Error ? err.message : String(err)}`, 'account');
   }

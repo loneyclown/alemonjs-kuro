@@ -27,12 +27,12 @@ export default async (e: EventsEnum) => {
         }))
       })),
       navigation: [
-        { label: '私聊登录', command: '#mc登录', autoEnter: isPrivate },
-        { label: more ? '返回常用帮助' : '更多指令', command: more ? '#mc帮助' : '#mc更多帮助' }
+        { label: '私聊登录', command: '/mc登录', autoEnter: isPrivate },
+        { label: more ? '返回常用帮助' : '更多指令', command: more ? '/mc帮助' : '/mc更多帮助' }
       ],
       note: more
         ? ['带参数的指令会填入输入框，补齐后发送。凭据请在私聊提交。', ...MORE_HELP_NOTES].join('\n')
-        : '点击指令可执行或填入输入框。进阶用法见更多指令。'
+        : '指令前缀可用 /鸣潮 或 /mc。点击指令可执行或填入输入框。'
     })
   ) {
     return;

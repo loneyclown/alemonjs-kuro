@@ -21,7 +21,7 @@ export default async (e: EventsEnum) => {
     const tokenText = text.replace(/^(?:!|！|\/|#|＃)(?:库洛|kuro|mc|鸣潮)(?:添加)(?:token|Token|TOKEN|ck|CK)\s*/i, '').trim();
 
     if (!tokenText) {
-      await sendText(event, '请输入Token\n格式: #mc添加token <token> 或 #mc添加token <token>,<did>', 'credentials');
+      await sendText(event, '请输入Token\n格式: /mc添加token <token> 或 /mc添加token <token>,<did>', 'credentials');
 
       return;
     }
@@ -47,7 +47,7 @@ export default async (e: EventsEnum) => {
     const uid = await getActiveUid(userId);
 
     if (!uid) {
-      await sendText(event, '请先绑定特征码: #mc绑定123456789', 'credentials');
+      await sendText(event, '请先绑定特征码: /mc绑定123456789', 'credentials');
 
       return;
     }
@@ -63,7 +63,7 @@ export default async (e: EventsEnum) => {
     const uidMatch = text.match(/(\d{9})/);
 
     if (!uidMatch) {
-      await sendText(event, '请指定特征码: #mc删除token123456789', 'credentials');
+      await sendText(event, '请指定特征码: /mc删除token123456789', 'credentials');
 
       return;
     }
@@ -77,10 +77,10 @@ export default async (e: EventsEnum) => {
 
   // 暂停状态查询；即使绕过路由直接调用，也不再读取凭据。
   if (/获取/i.test(text)) {
-    await sendText(event, 'Token状态查询已停用，账号绑定请使用 #mc查看', 'credentials');
+    await sendText(event, 'Token状态查询已停用，账号绑定请使用 /mc查看', 'credentials');
 
     return;
   }
 
-  await sendText(event, 'Token指令:\n#mc添加token <token>\n#mc删除token <uid>', 'credentials');
+  await sendText(event, 'Token指令:\n/mc添加token <token>\n/mc删除token <uid>', 'credentials');
 };

@@ -413,7 +413,7 @@ export default function SignCard({ data }: SignCardProps) {
             </section>
           )}
           <footer className='sign-footer'>
-            <span>✦ #mc签到日历 · 发送 #mc签到 完成今日签到</span>
+            <span>✦ /mc签到日历 · 发送 /mc签到 完成今日签到</span>
             <small>{sign.nowServerTimes ? `数据时间 ${sign.nowServerTimes}` : '鸣潮助手 · 以库街区返回数据为准'}</small>
           </footer>
         </div>

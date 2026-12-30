@@ -628,7 +628,7 @@ export default function StaminaCard({ data }: StaminaCardProps) {
           )}
         </section>
         <footer className='daily-footer'>
-          <span>✦ #mc体力 · 实时便笺</span>
+          <span>✦ /mc体力 · 实时便笺</span>
           <small>{daily.serverTime ? `数据时间 ${dateTime(daily.serverTime)}` : '以库街区返回的数据为准'}</small>
         </footer>
       </main>

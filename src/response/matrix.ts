@@ -15,7 +15,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    await sendText(event, '请私聊发送 #mc登录 绑定游戏账号', 'credentials');
+    await sendText(event, '请私聊发送 /mc登录 绑定游戏账号', 'credentials');
 
     return;
   }
@@ -23,7 +23,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    await sendText(event, '未找到有效凭据，请私聊发送 #mc登录', 'credentials');
+    await sendText(event, '未找到有效凭据，请私聊发送 /mc登录', 'credentials');
 
     return;
   }
@@ -31,7 +31,7 @@ export default async (e: EventsEnum) => {
   const resp = await apiMatrixDetail(uid, ckResult.cookie, userId);
 
   if (!resp.success) {
-    await sendText(event, '库街区矩阵查询失败，请稍后重试，或私聊发送 #mc登录 更新凭据', 'credentials');
+    await sendText(event, '库街区矩阵查询失败，请稍后重试，或私聊发送 /mc登录 更新凭据', 'credentials');
 
     return;
   }

@@ -347,7 +347,7 @@ export default function AnnCard({ data }: AnnCardProps) {
             )}
           </section>
           <div className='news-navigation'>
-            游戏公告：<b>#mc公告</b> · 活动速递：<b>#mc公告 活动</b> · 游戏资讯：<b>#mc公告 资讯</b>
+            游戏公告：<b>/mc公告</b> · 活动速递：<b>/mc公告 活动</b> · 游戏资讯：<b>/mc公告 资讯</b>
           </div>
           <footer className='news-footer'>
             <span>

@@ -12,7 +12,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (!event.name.startsWith('private.')) {
-    await sendText(event, '请私聊机器人发送 #mc登录，获取专属登录链接', 'credentials');
+    await sendText(event, '请私聊机器人发送 /mc登录，获取专属登录链接', 'credentials');
 
     return;
   }
@@ -62,7 +62,7 @@ export default async (e: EventsEnum) => {
     const parts = text.split(/[\s,，]+/);
 
     if (parts.length !== 2) {
-      await sendText(event, '请发送 #mc登录 获取登录页，或使用 #mc登录 手机号 验证码', 'credentials');
+      await sendText(event, '请发送 /mc登录 获取登录页，或使用 /mc登录 手机号 验证码', 'credentials');
 
       return;
     }
@@ -70,7 +70,7 @@ export default async (e: EventsEnum) => {
     revokeLoginSessions(userId);
     const result = await loginWithCode(userId, parts[0], parts[1]);
 
-    await sendText(event, `登录成功！\n特征码：${result.uid}\n服务器：${result.serverName}\n发送 #mc体力 开始查询`, 'account');
+    await sendText(event, `登录成功！\n特征码：${result.uid}\n服务器：${result.serverName}\n发送 /mc体力 开始查询`, 'account');
   } catch (error) {
     await sendText(event, `${error instanceof LoginError ? error.message : '登录失败，请检查 Redis 和登录服务配置后重试'}`, 'credentials');
   }

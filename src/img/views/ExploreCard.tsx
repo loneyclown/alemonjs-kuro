@@ -581,7 +581,7 @@ export default function ExploreCard({ data }: ExploreCardProps) {
           <div className='explore-empty'>{explore.open ? '暂无探索数据，请刷新后重试' : '探索数据未公开，请先在库街区开启数据展示'}</div>
         )}
         <footer className='explore-footer'>
-          <span>✦ 探索数据总览 · #mc探索度</span>
+          <span>✦ 探索数据总览 · /mc探索度</span>
           <small>{regions.length ? `${regions.length} 个地区 · ${areas.length} 个子区域 · 已满探索 ${completed} 个` : '以库街区返回的数据为准'}</small>
         </footer>
       </main>

@@ -82,7 +82,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   const session = sessions.get(token);
 
   if (!session) {
-    reply(res, 410, { success: false, msg: '登录链接已失效，请私聊机器人重新发送 #mc登录' });
+    reply(res, 410, { success: false, msg: '登录链接已失效，请私聊机器人重新发送 /mc登录' });
 
     return;
   }
@@ -163,7 +163,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       }
       if (++session.attempts > 5) {
         sessions.delete(token);
-        throw new LoginError('尝试次数过多，请重新发送 #mc登录');
+        throw new LoginError('尝试次数过多，请重新发送 /mc登录');
       }
 
       const result = await loginWithCode(
@@ -177,7 +177,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       sessions.delete(token);
       reply(res, 200, { success: true, uid: result.uid });
       // 网页完成后通知原聊天；通知失败不回滚已经保存的登录态。
-      await session.notify(`登录成功！\n特征码：${result.uid}\n发送 #mc体力 开始查询`).catch(() => {});
+      await session.notify(`登录成功！\n特征码：${result.uid}\n发送 /mc体力 开始查询`).catch(() => {});
     }
   } catch (error) {
     if (!res.writableEnded) {

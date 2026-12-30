@@ -57,7 +57,7 @@ export default async (e: EventsEnum) => {
   const { charName, queryType } = parseWikiQuery(text);
 
   if (!charName) {
-    md.addText('请输入角色名，例如: #mc吟霖技能  #mc安可共鸣链  #mc鉴心攻略');
+    md.addText('请输入角色名，例如: /mc吟霖技能  /mc安可共鸣链  /mc鉴心攻略');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -67,7 +67,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: /mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 

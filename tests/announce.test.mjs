@@ -22,9 +22,9 @@ test('default bulletin shows only notices, newest first; categories remain separ
   const content = text(html);
   assert.ok(!content.includes('活动专属标题') && !content.includes('资讯专属标题'));
   assert.ok(content.indexOf('&lt;最新公告&gt;') < content.indexOf('较旧公告'));
-  assert.ok(content.includes('#mc公告 1') && content.includes('2026-11-18'));
+  assert.ok(content.includes('/mc公告 1') && content.includes('2026-11-18'));
   const activity = text(render({ ...data, category: 'activity' }));
-  assert.ok(activity.includes('活动专属标题') && !activity.includes('较旧公告') && activity.includes('#mc公告 活动 1'));
+  assert.ok(activity.includes('活动专属标题') && !activity.includes('较旧公告') && activity.includes('/mc公告 活动 1'));
   assert.ok(!activity.includes('当前活动'), 'publishing an event post does not prove the event is still running');
   assert.ok(text(render({ ...data, category: 'info' })).includes('资讯专属标题'));
   assert.equal(JSON.stringify(data), original);
@@ -83,24 +83,24 @@ test('real handler returns the pictured post link without refetching or mixing u
   state.fail = false;
   state.list = data.notices;
   try {
-    await invoke('#mc公告');
+    await invoke('/mc公告');
     assert.deepEqual(state.calls, [['3', 6]]);
     state.list = [post('105', '后来发布的新公告', 1795053600000)];
-    const link = await invoke('#mc公告 1');
+    const link = await invoke('/mc公告 1');
     assert.ok(link.messages[0].text.includes('https://www.kurobbs.com/mc/post/104'));
     assert.equal(state.calls.length, 1);
-    const other = await invoke('#mc公告 1', 'announce-bob');
+    const other = await invoke('/mc公告 1', 'announce-bob');
     assert.match(other.messages[0].text, /尚未查询|过期/);
-    const group = await app.runHandler(handler, app.events.groupMessage({ text: '#mc公告 1' }, { UserKey: 'announce-alice' }), 'alemonjs-kuro');
+    const group = await app.runHandler(handler, app.events.groupMessage({ text: '/mc公告 1' }, { UserKey: 'announce-alice' }), 'alemonjs-kuro');
     assert.match(group.messages[0].text, /尚未查询|过期/);
-    await invoke('#mc公告 活动');
+    await invoke('/mc公告 活动');
     assert.deepEqual(state.calls.at(-1), ['1', 6]);
     state.fail = true;
-    const failed = await invoke('#mc公告 资讯');
+    const failed = await invoke('/mc公告 资讯');
     assert.match(failed.messages[0].text, /获取失败/);
     state.fail = false;
     state.list = undefined;
-    assert.match((await invoke('#mc公告 资讯')).messages[0].text, /获取失败/);
+    assert.match((await invoke('/mc公告 资讯')).messages[0].text, /获取失败/);
   } finally {
     state.fail = false;
     await app.dispose();

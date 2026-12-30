@@ -11,6 +11,15 @@ import router from '../lib/response/router.js';
 after(() => getConfig().dispose());
 const adapter = await import(new URL('./sends.js', import.meta.resolve('@alemonjs/qq-bot')).href);
 const image = await QRCode.toBuffer('kuro-card-test');
+const resource = botId => ({
+  kind: 'media-resource',
+  type: 'image',
+  id: 'image-1',
+  reference: 'qqbot-media://image/v1/token',
+  owner: { platform: 'qq-bot', botId },
+  usage: 'markdown',
+  expiration: { mode: 'sliding', windowSeconds: 7776000 }
+});
 const cards = ['help', 'more', 'stamina', 'charlist', 'chardetail', 'explore', 'sign', 'coin', 'period', 'tower', 'matrix', 'calabash', 'announce', 'pool'];
 
 for (const privateChat of [false, true]) {
@@ -51,9 +60,9 @@ for (const privateChat of [false, true]) {
         );
       }
       const commands = actions.map(action => action.data);
-      assert.ok(commands.includes(card === 'help' ? '#mc更多帮助' : '#mc帮助'));
-      assert.equal(commands.includes('#mc登录'), privateChat && card === 'help');
-      if (card === 'login') assert.deepEqual(commands, ['#mc查看', '#mc帮助']);
+      assert.ok(commands.includes(card === 'help' ? '/mc更多帮助' : '/mc帮助'));
+      assert.equal(commands.includes('/mc登录'), privateChat && card === 'help');
+      if (card === 'login') assert.deepEqual(commands, ['/mc查看', '/mc帮助']);
     }
   });
 }
@@ -97,10 +106,10 @@ test('QQ 文本与快捷按钮同条，群聊不暴露登录入口', async () =>
       const text = '结果通知\n第二行';
       const { body, actions } = await submit(event, createText(event, text, card));
       assert.equal(body.content ?? body.markdown?.content, text);
-      assert.equal(actions.includes('#mc登录'), name.startsWith('private.') && ['credentials', 'profile'].includes(card));
+      assert.equal(actions.includes('/mc登录'), name.startsWith('private.') && ['credentials', 'profile'].includes(card));
       assert.ok(actions.length);
-      if (card === 'signed') assert.ok(actions.includes('#mc签到日历'));
-      if (card === 'refresh') assert.ok(actions.includes('#mc练度'));
+      if (card === 'signed') assert.ok(actions.includes('/mc签到日历'));
+      if (card === 'refresh') assert.ok(actions.includes('/mc练度'));
     }
   }
 });
@@ -120,13 +129,13 @@ test('数据坞翻页跟随卡片的有效条数和截断后的页码', async ()
     const paging = calabashPage({ uid: '123456789', calabash: { phantomList }, page });
     const { actions } = await submit(groupEvent, createCard(groupEvent, image, 'calabash', { paging }));
     assert.deepEqual(
-      actions.filter(command => command.startsWith('#mc数据坞')),
-      expected.map(n => '#mc数据坞 ' + n)
+      actions.filter(command => command.startsWith('/mc数据坞')),
+      expected.map(n => '/mc数据坞 ' + n)
     );
   }
 });
 
-test('QQ 框架转换遇到 40035007 时跨群私聊回退，保留登录说明与翻页，按机器人隔离', async t => {
+test('QQ 素材超额只发一条图文，下一条立即重试组合，不跨群或私聊拆发', async t => {
   const app = createTestApp();
   t.after(() => app.dispose());
   const ok = data => [{ code: ResultCode.Ok, message: 'ok', data }];
@@ -147,6 +156,8 @@ test('QQ 框架转换遇到 40035007 时跨群私聊回退，保留登录说明�
   app.actions.on('media.resource.resolve', request => {
     uploads++;
     assert.equal(request.payload.params.usage, 'markdown');
+    if (uploads === 2) return [{ code: ResultCode.Fail, message: 'quota', data: { err_code: 40035007 } }];
+    if (uploads > 2) return ok(resource('quota-a'));
     return [
       { code: ResultCode.Fail, message: '请求失败', data: { code: 40035007 }, media: { stage: 'prepare', reason: 'MEDIA_QUOTA_EXCEEDED', resources: [] } }
     ];
@@ -173,25 +184,30 @@ test('QQ 框架转换遇到 40035007 时跨群私聊回退，保留登录说明�
   }
   await run('quota-a');
   assert.equal(uploads, 1);
-  assert.equal(bodies.length, 2);
+  assert.equal(bodies.length, 1);
   assert.equal(bodies[0].media.file_info, 'normal-image');
   assert.equal(bodies[0].content, caption);
   assert.equal(bodies[0].msg_type, 7);
-  assert.equal(bodies[1].media, undefined);
-  assert.deepEqual(
-    bodies[1].keyboard.content.rows[0].buttons.map(b => b.action.data),
-    ['#mc查看', '#mc帮助']
-  );
   privateChat = false;
   await run('quota-a');
-  assert.equal(uploads, 1);
-  assert.equal(bodies.length, 4);
-  assert.deepEqual(
-    bodies[3].keyboard.content.rows[0].buttons.map(b => b.action.data),
-    ['#mc数据坞 1', '#mc数据坞 3']
-  );
-  await run('quota-b');
   assert.equal(uploads, 2);
+  assert.equal(bodies.length, 2);
+  assert.equal(bodies[1].media.file_info, 'normal-image');
+  assert.equal(bodies[1].content, '上一页 /mc数据坞 1\n下一页 /mc数据坞 3');
+  await run('quota-a');
+  privateChat = true;
+  await run('quota-a');
+  assert.equal(bodies.length, 4);
+  for (const body of bodies.slice(2)) {
+    assert.equal(body.msg_type, 2);
+    assert.match(body.markdown.content, /qqbot-media/);
+    assert.ok(body.keyboard.content.rows.length);
+  }
+  assert.deepEqual(
+    bodies[2].keyboard.content.rows[0].buttons.map(b => b.action.data),
+    ['/mc数据坞 1', '/mc数据坞 3']
+  );
+  assert.ok(bodies[3].markdown.content.includes(caption));
 });
 
 test('发送阶段超时没有明确拒绝，不重发图片或补发按钮', async t => {
@@ -199,6 +215,7 @@ test('发送阶段超时没有明确拒绝，不重发图片或补发按钮', as
   t.after(() => app.dispose());
   const event = app.events.groupMessage({ platform: 'qq-bot', botId: 'timeout', groupId: 'group' });
   let attempts = 0;
+  app.actions.on('media.resource.resolve', () => [{ code: ResultCode.Ok, message: 'ok', data: resource('timeout') }]);
   app.actions.on('media.resource.capabilities', () => [
     { code: ResultCode.Ok, message: 'ok', data: { usages: { message: { available: true } }, combinations: { image: { buttonGroup: true } } } }
   ]);

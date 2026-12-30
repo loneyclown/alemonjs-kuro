@@ -1,4 +1,4 @@
-import { Format, ResultCode, useMessage, type EventsEnum } from 'alemonjs';
+import { Format, Media, ResultCode, useMessage, type EventsEnum } from 'alemonjs';
 
 const navigation = {
   help: [
@@ -71,7 +71,7 @@ function withButtons(format: Format, event: ReplyEvent, card: Card, paging?: Pag
     }
   }
   const addButton = (label: string, command: string, primary: boolean) => {
-    group.addButton(label, '#mc' + command, {
+    group.addButton(label, '/mc' + command, {
       type: 'command',
       autoEnter: true,
       commandTarget: false,
@@ -129,47 +129,78 @@ export function createCard(event: ReplyEvent, image: Buffer, card: Card, options
   return withButtons(imageBody(image, options.caption), event, card, options.paging);
 }
 
-// QQ 图片与键盘的组合可能被宿主转成 Markdown。配额按机器人共享，短暂避开重复上传。
-const quotaUntil = new Map<string, number>();
-
 export async function sendCard(event: EventsEnum, image: Buffer, card: Card, options: CardOptions = {}) {
   const [message] = useMessage(event);
-  const send = (format: Format) => message.send({ format, replyId: event.MessageId });
-  const bot = event.BotId;
+  const replyId = event.MessageId;
 
-  if (event.Platform !== 'qq-bot' || !bot || (quotaUntil.get(bot) ?? 0) <= Date.now()) {
-    const results = await send(createCard(event, image, card, options));
+  if (event.Platform !== 'qq-bot') {
+    return message.send({ format: createCard(event, image, card, options), replyId });
+  }
+
+  // 禁止框架在素材不足时自动分两条投递。只有确认未投递，才尝试下一种格式。
+  const send = (format: Format) => message.send({ format, replyId, strategy: 'strict' });
+  const failure = (results: Awaited<ReturnType<typeof send>>) => {
     const result = results?.length === 1 ? results[0] : undefined;
     const media = result?.media;
 
-    // 只重试尚未投递的准备失败，网络超时或回执不明确时不重发。
-    if (event.Platform !== 'qq-bot' || result?.code !== ResultCode.Fail || media?.stage !== 'prepare') {
-      return results;
+    if (result?.code !== ResultCode.Fail || !media) {
+      return;
     }
-    // 部分宿主只在原始失败回执中保留 QQ 错误码。
-    const failure = media.failure as { data?: { code?: number; err_code?: number } } | undefined;
+    if (media.stage === 'prepare') {
+      // 旧宿主可能只保留 QQ 原始错误码。
+      const raw = media.failure as { data?: { code?: number; err_code?: number } } | undefined;
 
-    if (media.reason === 'MEDIA_QUOTA_EXCEEDED' || failure?.data?.code === 40035007 || failure?.data?.err_code === 40035007) {
-      if (bot) {
-        quotaUntil.set(bot, Date.now() + 60000);
-      }
-    } else if (media.reason !== 'MESSAGE_COMBINATION_UNSUPPORTED' && media.reason !== 'MEDIA_TOO_LARGE' && media.reason !== 'MEDIA_USAGE_UNSUPPORTED') {
-      return results;
+      return raw?.data?.code === 40035007 || raw?.data?.err_code === 40035007 ? 'MEDIA_QUOTA_EXCEEDED' : media.reason;
     }
+    if ('rejectedBeforeDelivery' in media && media.rejectedBeforeDelivery === true) {
+      return media.reason;
+    }
+  };
+
+  let results = await send(createCard(event, image, card, options));
+  let reason = failure(results);
+
+  if (reason === 'MESSAGE_COMBINATION_UNSUPPORTED') {
+    if (options.stillValid && !options.stillValid()) {
+      return [];
+    }
+    const md = Format.createMarkdown();
+
+    md.addImage(Media.image({ data: image.toString('base64') }));
+    if (options.caption) {
+      md.addNewline().addText(options.caption);
+    }
+    const format = Format.create();
+
+    format.addMarkdown(md);
+    results = await send(withButtons(format, event, card, options.paging));
+    reason = failure(results);
   }
 
+  if (
+    reason !== 'MEDIA_QUOTA_EXCEEDED' &&
+    reason !== 'MESSAGE_COMBINATION_UNSUPPORTED' &&
+    reason !== 'MEDIA_TOO_LARGE' &&
+    reason !== 'MEDIA_USAGE_UNSUPPORTED'
+  ) {
+    return results;
+  }
   if (options.stillValid && !options.stillValid()) {
     return [];
   }
-  const delivered = await send(imageBody(image, options.caption));
 
-  // 原图和说明仍在同一条消息里。只有确认成功才补发不含素材的操作栏。
-  if (delivered?.length === 1 && delivered[0].code === ResultCode.Ok) {
-    const actions = Format.create();
+  // 两种组合都不可用时，将翻页指令和说明随原图一起发送。
+  const paging = options.paging;
+  const lines = [options.caption];
 
-    actions.addText(card === 'calabash' && (options.paging?.pages ?? 0) > 1 ? '数据坞翻页与快捷操作' : '鸣潮快捷操作');
-    await send(withButtons(actions, event, card, options.paging)).catch(() => {});
+  if (card === 'calabash' && paging && paging.pages > 1) {
+    if (paging.page > 1) {
+      lines.push('上一页 /mc数据坞 ' + (paging.page - 1));
+    }
+    if (paging.page < paging.pages) {
+      lines.push('下一页 /mc数据坞 ' + (paging.page + 1));
+    }
   }
 
-  return delivered;
+  return send(imageBody(image, lines.filter(Boolean).join('\n')));
 }

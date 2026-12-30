@@ -17,7 +17,7 @@ export default async (e: EventsEnum) => {
   const charName = e.MessageText.replace(/^(?:!|！|\/|#|＃)(?:库洛|kuro|mc|鸣潮)(?:查询|卡片|kp|面板|面版|mb)\s*/, '').trim();
 
   if (!charName) {
-    await sendText(event, '请输入角色名，如: #mc面板 今汐', 'chardetail');
+    await sendText(event, '请输入角色名，如: /mc面板 今汐', 'chardetail');
 
     return;
   }
@@ -25,7 +25,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    await sendText(event, '请先绑定特征码: #mc绑定123456789', 'credentials');
+    await sendText(event, '请先绑定特征码: /mc绑定123456789', 'credentials');
 
     return;
   }
@@ -33,7 +33,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    await sendText(event, '未添加Token或Token已失效\n请私聊发送 #mc登录 重新登录', 'credentials');
+    await sendText(event, '未添加Token或Token已失效\n请私聊发送 /mc登录 重新登录', 'credentials');
 
     return;
   }

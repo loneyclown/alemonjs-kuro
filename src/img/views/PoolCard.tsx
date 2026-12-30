@@ -118,7 +118,7 @@ export default function PoolCard({ data }: { data: { rounds: PoolRound[] } }) {
             </section>
           ))}
           {!data.rounds.length && <section className='pool-round pool-empty'>Wiki 暂未返回活动唤取信息</section>}
-          <footer className='pool-footer'>✦ #mc卡池 · 来源：鸣潮 Wiki · 北京时间</footer>
+          <footer className='pool-footer'>✦ /mc卡池 · 来源：鸣潮 Wiki · 北京时间</footer>
         </div>
       </main>
     </HTML>

@@ -38,13 +38,13 @@ export default function LoginHelpCard({ data }: Props) {
           <div>01 输入手机号，完成滑块验证</div>
           <div>02 获取短信验证码，在页面提交登录</div>
           <div>
-            03 返回聊天，发送 <strong style={{ color: '#e5c78b' }}>#mc体力</strong>
+            03 返回聊天，发送 <strong style={{ color: '#e5c78b' }}>/mc体力</strong>
           </div>
         </div>
         <p style={{ color: '#91a3aa', fontSize: '13px', lineHeight: 1.8, marginBottom: 0 }}>
           手机需要能访问上方服务地址。也可在电脑打开消息中的链接。
           <br />
-          链接失效时重新发送 #mc登录，请勿转发二维码。
+          链接失效时重新发送 /mc登录，请勿转发二维码。
         </p>
       </main>
     </HTML>

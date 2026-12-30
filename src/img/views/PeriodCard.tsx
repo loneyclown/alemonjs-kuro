@@ -461,8 +461,8 @@ export default function PeriodCard({ data }: PeriodCardProps) {
             </div>
           )}
           <div className='ledger-navigation'>
-            默认查询最新可用月份 · 指定月份：<b>#mc星声 {historyExample?.index ?? '年月'}</b> 或{' '}
-            <b>#mc星声 {historyExample ? `${historyExample.index % 100}月` : '月份'}</b>
+            默认查询最新可用月份 · 指定月份：<b>/mc星声 {historyExample?.index ?? '年月'}</b> 或{' '}
+            <b>/mc星声 {historyExample ? `${historyExample.index % 100}月` : '月份'}</b>
             {!!data.availableMonths?.length && (
               <div>
                 可用月份：
@@ -470,14 +470,14 @@ export default function PeriodCard({ data }: PeriodCardProps) {
                   .filter(item => !!item)
                   .map(item => (
                     <span key={item.index}>
-                      {item.title} <b>#mc星声 {item.index}</b>
+                      {item.title} <b>/mc星声 {item.index}</b>
                     </span>
                   ))}
               </div>
             )}
           </div>
           <footer className='ledger-footer'>
-            <span>✦ #mc星声 · 资源月报</span>
+            <span>✦ /mc星声 · 资源月报</span>
             <small>鸣潮助手 · 以库街区返回数据为准</small>
           </footer>
         </div>

@@ -34,7 +34,7 @@ export async function loginWithCode(userId: string, mobile: string, code: string
   const access = await apiRequestToken(uid, token, did);
 
   if (!isCurrent()) {
-    throw new LoginError('登录链接已过期或被新链接替换，请重新发送 #mc登录');
+    throw new LoginError('登录链接已过期或被新链接替换，请重新发送 /mc登录');
   }
 
   const bat = access.success && typeof access.data?.accessToken === 'string' ? access.data.accessToken : '';

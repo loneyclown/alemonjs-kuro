@@ -17,7 +17,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    await sendText(event, '请先绑定特征码: #mc绑定123456789', 'credentials');
+    await sendText(event, '请先绑定特征码: /mc绑定123456789', 'credentials');
 
     return;
   }
@@ -25,7 +25,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    await sendText(event, '未添加Token或Token已失效\n请私聊发送 #mc登录 重新登录', 'credentials');
+    await sendText(event, '未添加Token或Token已失效\n请私聊发送 /mc登录 重新登录', 'credentials');
 
     return;
   }
@@ -52,7 +52,7 @@ export default async (e: EventsEnum) => {
       .map(month => `${month.title}（${month.index}）`)
       .join('、');
 
-    await sendText(event, available && latest ? `未找到对应月报，可用月份：${available}\n例如：#mc星声 ${latest.index}` : '暂无可用的资源统计数据', 'period');
+    await sendText(event, available && latest ? `未找到对应月报，可用月份：${available}\n例如：/mc星声 ${latest.index}` : '暂无可用的资源统计数据', 'period');
 
     return;
   }

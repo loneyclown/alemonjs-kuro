@@ -5,7 +5,7 @@
 - 背景：`src/assets/img/help/rover-background.png`
 - 透明 2×2 图标图集：`src/assets/img/help/command-icons.png`，依次为练度、公告、刷新、账号。
 - 其他图标复用仓库已有 PNG。生成原图已复制进项目，不依赖临时目录。
-- 保留 `#mc` 指令前缀及 `#mc更多帮助` 导航，与当前已测试路由一致。
+- 保留 `/mc` 指令前缀及 `/mc更多帮助` 导航，与当前已测试路由一致。
 
 ## 背景生成提示词
 

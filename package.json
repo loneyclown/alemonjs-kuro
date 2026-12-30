@@ -14,7 +14,7 @@
       {
         "name": "login",
         "type": "object",
-        "description": "网页登录服务（用于 #mc登录）",
+        "description": "网页登录服务（用于 /mc登录）",
         "config": [
           {
             "name": "publicUrl",

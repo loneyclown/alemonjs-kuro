@@ -25,7 +25,7 @@ pattern="1[3-9][0-9]{9}" placeholder="请输入中国大陆手机号" required>
 <button id="sms" type="button" disabled>验证组件加载中</button></div>
 <button id="submit" type="submit">登录并绑定账号</button>
 </form><p id="status" role="status" aria-live="polite">链接 3 分钟有效，请勿转发给他人。</p>
-<small>验证码仅用于当前机器人登录库街区。提交成功后返回聊天发送 #mc体力。<br>链接失效或打不开？请私聊机器人重新发送 #mc登录。</small>
+<small>验证码仅用于当前机器人登录库街区。提交成功后返回聊天发送 /mc体力。<br>链接失效或打不开？请私聊机器人重新发送 /mc登录。</small>
 </main><script>
 const phone = document.getElementById('mobile');
 const sms = document.getElementById('sms');
@@ -57,7 +57,7 @@ form.addEventListener('submit', async function (event) {
   submitting = true; submit.disabled = true; updateSms(); show('正在登录并保存账号，请稍候…');
   try {
     const result = await post('submit', { mobile:phone.value, code:document.getElementById('code').value });
-    done = true; form.hidden = true; show('登录成功！特征码：' + result.uid + '。请返回聊天发送 #mc体力。');
+    done = true; form.hidden = true; show('登录成功！特征码：' + result.uid + '。请返回聊天发送 /mc体力。');
   } catch (error) { show(error.message, true); }
   finally { submitting = false; submit.disabled = done; updateSms(); }
 });

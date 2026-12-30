@@ -103,7 +103,7 @@ test('real registration publishes versioned, validated read capabilities; help w
   assert.equal(catalog.length, 1);
   assert.equal(catalog[0].name, provider);
   assert.equal(catalog[0].displayName, '鸣潮助手');
-  assert.equal(catalog[0].entryCommand, '#mc帮助');
+  assert.equal(catalog[0].entryCommand, '/mc帮助');
   assert.equal(catalog[0].version, '1');
   assert.equal(Object.keys(catalog[0].actions).length, 8);
   for (const action of Object.values(catalog[0].actions)) {
@@ -112,7 +112,7 @@ test('real registration publishes versioned, validated read capabilities; help w
   }
   const result = await app.run(() => client.call(protocol, provider, 'help', null));
   assert.equal(result.ok, true);
-  assert.ok(result.data.commands.some(command => command.command === '#mc体力'));
+  assert.ok(result.data.commands.some(command => command.command === '/mc体力'));
   assert.ok(!catalog[0].actions.login && !catalog[0].actions.deleteToken);
 });
 

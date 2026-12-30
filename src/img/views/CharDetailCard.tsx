@@ -487,7 +487,7 @@ export default function CharDetailCard({ data }: CharDetailCardProps) {
                 <div className='character-empty'>
                   库街区未返回最终面板属性
                   <br />
-                  请在游戏内展示角色数据后发送 #mc刷新面板
+                  请在游戏内展示角色数据后发送 /mc刷新面板
                 </div>
               )}
             </section>
@@ -595,7 +595,7 @@ export default function CharDetailCard({ data }: CharDetailCardProps) {
         </div>
         <footer className='character-footer'>
           <span>核心属性：库街区最终结算面板 · 武器、声骸贡献已包含在内</span>
-          <span>鸣潮助手 · #mc刷新面板 更新数据</span>
+          <span>鸣潮助手 · /mc刷新面板 更新数据</span>
         </footer>
       </main>
     </HTML>

@@ -38,7 +38,7 @@ test('real nested data renders correct collection units and paginates every echo
   assert.equal(new Set(names).size, 187);
   assert.ok(text(render(source, 999)).includes('声骸187'));
   assert.equal(JSON.stringify(source), original);
-  assert.ok(routeRules.calabash.test('#mc数据坞 2'));
+  assert.ok(routeRules.calabash.test('/mc数据坞 2'));
 });
 
 test('missing, private and locked data stay explicit; null entries and zero progress are safe', () => {

@@ -347,13 +347,13 @@ export default function CharlistCard({ data }: CharlistCardProps) {
             <div className='roster-empty'>
               暂未获取到共鸣者数据
               <br />
-              请确认库街区角色展示设置后，发送 #mc刷新面板 重试
+              请确认库街区角色展示设置后，发送 /mc刷新面板 重试
             </div>
           )}
         </section>
         <footer className='roster-footer'>
           <span>
-            ✦ <code>#mc查询 角色名</code> 查看详细面板
+            ✦ <code>/mc查询 角色名</code> 查看详细面板
           </span>
           <span>鸣潮助手 · WUTHERING WAVES</span>
         </footer>

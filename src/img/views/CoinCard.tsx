@@ -264,7 +264,7 @@ export default function CoinCard({ data }: CoinCardProps) {
           </section>
           <div className='coin-note'>库洛币属于库街区账号，是社区积分，不是游戏内贝币；这里展示的是所选游戏账号对应的库街区余额。</div>
           <footer className='coin-footer'>
-            <span>✦ #mc库洛币 · 社区积分</span>
+            <span>✦ /mc库洛币 · 社区积分</span>
             <small>鸣潮助手 · 以库街区返回数据为准</small>
           </footer>
         </div>

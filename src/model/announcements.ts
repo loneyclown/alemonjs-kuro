@@ -1,9 +1,9 @@
 import type { AnnItem } from './types';
 
 export const ANN_CATEGORIES = {
-  notice: { key: 'notices', title: '游戏公告', command: '#mc公告', eventType: '3', english: 'NEWS BULLETIN' },
-  activity: { key: 'activities', title: '活动速递', command: '#mc公告 活动', eventType: '1', english: 'EVENT UPDATES' },
-  info: { key: 'infos', title: '游戏资讯', command: '#mc公告 资讯', eventType: '2', english: 'GAME STORIES' }
+  notice: { key: 'notices', title: '游戏公告', command: '/mc公告', eventType: '3', english: 'NEWS BULLETIN' },
+  activity: { key: 'activities', title: '活动速递', command: '/mc公告 活动', eventType: '1', english: 'EVENT UPDATES' },
+  info: { key: 'infos', title: '游戏资讯', command: '/mc公告 资讯', eventType: '2', english: 'GAME STORIES' }
 } as const;
 export type AnnCategory = keyof typeof ANN_CATEGORIES;
 

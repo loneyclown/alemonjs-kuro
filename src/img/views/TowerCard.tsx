@@ -456,10 +456,10 @@ export default function TowerCard({ data }: TowerCardProps) {
             </section>
           )}
           <div className='tower-navigation'>
-            默认查询深境区 · 切换分区：<b>#mc深塔 超载区</b> / <b>#mc深塔 实验区</b> / <b>#mc深塔 稳定区</b>
+            默认查询深境区 · 切换分区：<b>/mc深塔 超载区</b> / <b>/mc深塔 实验区</b> / <b>/mc深塔 稳定区</b>
           </div>
           <footer className='tower-footer'>
-            <span>✦ #mc深塔 · 挑战记录</span>
+            <span>✦ /mc深塔 · 挑战记录</span>
             <small>鸣潮助手 · 各分区独立统计</small>
           </footer>
         </div>

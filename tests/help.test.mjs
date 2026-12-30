@@ -10,7 +10,7 @@ import RoleInfoCard from '../lib/img/views/RoleInfoCard.js';
 
 test('help routes load the reply handler directly without a processing notice', async () => {
   const { default: help } = await import('../lib/response/help.js');
-  for (const command of ['/鸣潮帮助', '/鸣潮更多帮助', '#mc帮助']) {
+  for (const command of ['/鸣潮帮助', '/鸣潮更多帮助', '/mc帮助', '#mc帮助']) {
     const route = router.current[0].children.find(item => item.regular.test(command));
     assert.equal(await route.handler(), help, command);
   }
@@ -22,8 +22,13 @@ test('every published help command reaches its advertised active route', () => {
   const commands = [...HELP_DATA, ...MORE_HELP_DATA].flatMap(category => category.items);
   assert.equal(new Set(commands.map(item => item.command)).size, commands.length);
   for (const item of commands) {
-    const selected = routes.find(route => route.regular.test(item.command));
-    assert.equal(selected?.regular, routeRules[item.rule], item.command);
+    assert.ok(item.command.startsWith('/mc'), item.command);
+    if (item.input) assert.ok(item.input.startsWith('/mc'), item.input);
+    for (const prefix of ['/mc', '/鸣潮', '#mc']) {
+      const command = prefix + item.command.slice('/mc'.length);
+      const selected = routes.find(route => route.regular.test(command));
+      assert.equal(selected?.regular, routeRules[item.rule], command);
+    }
     const escaped = item.command.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     assert.ok(html.includes(escaped), `missing visible command: ${item.command}`);
   }
@@ -35,16 +40,16 @@ test('incomplete features are absent from both help and active routes', () => {
   const routes = router.current[0].children;
   const advertised = [...HELP_DATA, ...MORE_HELP_DATA].flatMap(category => category.items.map(item => item.rule));
   for (const [rule, command] of Object.entries({
-    challenge: '#mc全息战略',
-    slash: '#mc冥海',
-    code: '#mc兑换码',
-    gacha: '#mc抽卡记录',
-    echoList: '#mc声骸列表',
-    calendar: '#mc日历',
-    develop: '#mc养成',
-    poker: '#mc牌局',
-    rank: '#mc练度排行',
-    wiki: '#mc安可攻略'
+    challenge: '/mc全息战略',
+    slash: '/mc冥海',
+    code: '/mc兑换码',
+    gacha: '/mc抽卡记录',
+    echoList: '/mc声骸列表',
+    calendar: '/mc日历',
+    develop: '/mc养成',
+    poker: '/mc牌局',
+    rank: '/mc练度排行',
+    wiki: '/mc安可攻略'
   })) {
     assert.ok(!advertised.includes(rule), `still advertised: ${rule}`);
     assert.ok(!routes.some(route => route.regular.test(command)), `still registered: ${command}`);
@@ -56,28 +61,28 @@ test('compact main help and sign routes match the tested feature scope', () => {
   const primary = HELP_DATA.flatMap(category => category.items.map(item => item.command));
   const all = [...primary, ...MORE_HELP_DATA.flatMap(category => category.items.map(item => item.command))];
   assert.ok(primary.length <= 12);
-  assert.ok(!all.includes('#mc卡片'), 'card alias must not duplicate the collection entry');
-  assert.ok(all.includes('#mc数据坞'), 'deferred data issue retains its entry');
-  assert.ok(all.includes('#mc签到'));
-  for (const command of ['#mc获取token', '#mc获取ck']) {
+  assert.ok(!all.includes('/mc卡片'), 'card alias must not duplicate the collection entry');
+  assert.ok(all.includes('/mc数据坞'), 'deferred data issue retains its entry');
+  assert.ok(all.includes('/mc签到'));
+  for (const command of ['/mc获取token', '/mc获取ck']) {
     assert.ok(!routes.some(route => route.regular.test(command)), `disabled command is still reachable: ${command}`);
     assert.ok(!all.includes(command));
   }
-  for (const command of ['#mc签到', '#mcqd', '!鸣潮签到', '#mc签到日历', '#mc签到记录', '#mcqdjl']) {
+  for (const command of ['/mc签到', '/mcqd', '!鸣潮签到', '/mc签到日历', '/mc签到记录', '/mcqdjl']) {
     assert.ok(routeRules.sign.test(command));
   }
-  assert.ok(routeRules.help.test('#mc更多帮助'));
+  assert.ok(routeRules.help.test('/mc更多帮助'));
 });
 
 test('collection aliases share one route and card, preserving named character queries', () => {
   const routes = router.current[0].children;
-  for (const command of ['#mc练度', '#mc卡片', '#mc查询', '#mckp', '/鸣潮练度统计', '!库洛ld']) {
+  for (const command of ['/mc练度', '/mc卡片', '/mc查询', '/mckp', '/鸣潮练度统计', '!库洛ld']) {
     const matches = routes.filter(route => route.regular.test(command));
     assert.equal(matches.length, 1, command);
     assert.equal(matches[0].regular, routeRules.charlist);
   }
-  assert.ok(routeRules.chardetail.test('#mc卡片 今汐'));
-  assert.ok(!routeRules.charlist.test('#mc卡片 今汐'));
+  assert.ok(routeRules.chardetail.test('/mc卡片 今汐'));
+  assert.ok(!routeRules.charlist.test('/mc卡片 今汐'));
   assert.equal(RoleInfoCard, CharlistCard);
   const roles = [
     { roleId: 1, roleName: '四星角色', starLevel: 4, level: 90 },

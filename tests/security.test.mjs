@@ -47,6 +47,7 @@ const stubs = {
   alemonjs: `
     export const getConfigValue = () => globalThis.__kuroSecurityTest.config;
     export const EventsEnum = {};
+    export const Media = {};
     export const ResultCode = { Ok: 2000, Fail: 4000 };
     export const createEvent = ({ event }) => event;
     export const Format = {
@@ -158,12 +159,12 @@ await test('credential ownership, deletion and disclosure regressions', async t 
 
   await t.test("delete and unbind cannot delete another user's credentials", async () => {
     await db.addToken(alice, uid, secret, 'device', bat);
-    await tokenHandler(event(`#mc删除token${uid}`, bob));
+    await tokenHandler(event(`/mc删除token${uid}`, bob));
     assert.equal((await db.getUserByUid(uid, alice)).cookie, secret);
     await db.bindUid(bob, uid);
     await db.unbindUid(bob, uid);
     assert.equal((await db.getUserByUid(uid, alice)).cookie, secret);
-    await tokenHandler(event(`#mc删除token${uid}`, alice));
+    await tokenHandler(event(`/mc删除token${uid}`, alice));
     assert.equal(await db.getUserByUid(uid, alice), null);
   });
 
@@ -175,15 +176,15 @@ await test('credential ownership, deletion and disclosure regressions', async t 
   });
 
   await t.test('cross-platform user IDs do not share bindings', async () => {
-    await userHandler(event(`#mc绑定${uid}`, 'qq-bot:alice'));
-    await userHandler(event('#mc查看', 'discord:alice'));
+    await userHandler(event(`/mc绑定${uid}`, 'qq-bot:alice'));
+    await userHandler(event('/mc查看', 'discord:alice'));
     assert.match(sent.at(-1), /未绑定/);
   });
 
   await t.test('credential commands in groups never call login or save a token', async () => {
     await db.bindUid(alice, uid);
-    await loginHandler(event('#mc登录 13800138000 123456', alice, 'message.create'));
-    await tokenHandler(event(`#mc添加token ${secret}`, alice, 'message.create'));
+    await loginHandler(event('/mc登录 13800138000 123456', alice, 'message.create'));
+    await tokenHandler(event(`/mc添加token ${secret}`, alice, 'message.create'));
     assert.equal(requests.length, 0);
     assert.equal(await db.getUserByUid(uid, alice), null);
     assert.ok(sent.every(text => text.includes('私聊')));
@@ -192,14 +193,14 @@ await test('credential ownership, deletion and disclosure regressions', async t 
   await t.test('disabled token status never reads or exposes the credential', async () => {
     await db.bindUid(alice, uid);
     await db.addToken(alice, uid, secret, 'device', bat);
-    await tokenHandler(event('#mc获取token'));
+    await tokenHandler(event('/mc获取token'));
     assert.match(sent.at(-1), /已停用/);
     assert.ok(!sent.join().includes(secret.substring(0, 20)));
     assert.equal(requests.length, 0);
   });
 
   await t.test('signing uses only the active owned account and server month, while calendar lookup stays read-only', async () => {
-    await signHandler(event('#mc签到'));
+    await signHandler(event('/mc签到'));
     assert.match(sent.at(-1), /请先登录/);
     assert.equal(requests.length, 0);
     await db.bindUid(alice, uid);
@@ -218,15 +219,15 @@ await test('credential ownership, deletion and disclosure regressions', async t 
       }
       return { code: 200, data: { mine: { userId: '16795526' } } };
     };
-    await signHandler(event('#mc签到日历'));
+    await signHandler(event('/mc签到日历'));
     assert.ok(requests.some(request => request.url.endsWith('/encourage/signIn/initSignInV2')));
     assert.ok(!requests.some(request => request.url.endsWith(submitPath)));
     await db.bindUid(bob, uid);
-    await signHandler(event('#mc签到', bob));
+    await signHandler(event('/mc签到', bob));
     assert.ok(!requests.some(request => request.url.endsWith(submitPath)));
-    await Promise.all([signHandler(event('#mc签到')), signHandler(event('#mc签到'))]);
+    await Promise.all([signHandler(event('/mc签到')), signHandler(event('/mc签到'))]);
     assert.ok(sent.some(message => message.includes('签到成功')));
-    await signHandler(event('#mc签到'));
+    await signHandler(event('/mc签到'));
     assert.match(sent.at(-1), /今日已签到/);
     const writes = requests.filter(request => request.url.endsWith(submitPath));
     assert.equal(writes.length, 1);
@@ -236,7 +237,7 @@ await test('credential ownership, deletion and disclosure regressions', async t 
     assert.equal(fields.get('roleId'), uid);
     signed = false;
     ambiguous = true;
-    await signHandler(event('#mc签到'));
+    await signHandler(event('/mc签到'));
     assert.match(sent.at(-1), /暂未确认签到结果/);
     assert.equal(requests.filter(request => request.url.endsWith(submitPath)).length, 2, 'an ambiguous submission must not be retried automatically');
   });
@@ -250,7 +251,7 @@ await test('credential ownership, deletion and disclosure regressions', async t 
       await api.apiRequestToken(uid, secret, 'private-device');
       await db.addToken(alice, uid, secret, 'private-device', bat);
       assert.equal(await api.getSelfCookie(uid, alice), secret);
-      await userHandler(event(`#mc查看 ${secret}`));
+      await userHandler(event(`/mc查看 ${secret}`));
     } finally {
       console.log = originalLog;
     }
@@ -329,28 +330,28 @@ await test('credential ownership, deletion and disclosure regressions', async t 
 
   await t.test('private login sends the link, image and fixed buttons together', async () => {
     state.onRender = () => Buffer.from('qr');
-    await loginHandler(event('#mc登录'));
+    await loginHandler(event('/mc登录'));
     assert.equal(sent.length, 1);
     assert.match(sent[0], /http:\/\/127\.0\.0\.1:\d+\/kuro\/login\/[a-f0-9]{48}/);
     assert.equal(state.formats[0].image.toString(), 'qr');
-    assert.deepEqual(state.formats[0].buttons, ['#mc查看', '#mc帮助']);
+    assert.deepEqual(state.formats[0].buttons, ['/mc查看', '/mc帮助']);
   });
 
   await t.test('failed rendering falls back to a single usable link', async () => {
     state.onRender = () => {
       throw new Error('render failed');
     };
-    await loginHandler(event('#mc登录'));
+    await loginHandler(event('/mc登录'));
     assert.equal(sent.length, 1);
     assert.match(sent[0], /\/kuro\/login\/[a-f0-9]{48}/);
     assert.equal(state.formats[0].image, undefined);
-    assert.deepEqual(state.formats[0].buttons, ['#mc查看', '#mc帮助']);
+    assert.deepEqual(state.formats[0].buttons, ['/mc查看', '/mc帮助']);
   });
 
   await t.test('confirmed upload failure retries only the caption', async () => {
     state.result = [{ media: { stage: 'prepare' }, message: '媒体上传失败' }];
     state.onRender = () => Buffer.from('qr');
-    await loginHandler(event('#mc登录'));
+    await loginHandler(event('/mc登录'));
     assert.equal(sent.length, 2);
     assert.equal(sent[0], sent[1]);
     assert.equal(state.formats[1].image, undefined);
@@ -361,7 +362,7 @@ await test('credential ownership, deletion and disclosure regressions', async t 
       await createLoginSession(alice, async () => {});
       return Buffer.from('stale');
     };
-    await loginHandler(event('#mc登录'));
+    await loginHandler(event('/mc登录'));
     assert.equal(sent.length, 0);
   });
 
@@ -455,7 +456,7 @@ await test('credential ownership, deletion and disclosure regressions', async t 
 
   await t.test('private login supports comma-separated SMS parameters', async () => {
     state.respond = successfulLogin;
-    await loginHandler(event('#mc登录 13800138000,123456'));
+    await loginHandler(event('/mc登录 13800138000,123456'));
     assert.match(sent.at(-1), /登录成功/);
     assert.equal((await db.getUserByUid(uid, alice)).cookie, secret);
   });

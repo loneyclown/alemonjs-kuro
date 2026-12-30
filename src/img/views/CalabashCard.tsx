@@ -477,10 +477,10 @@ export default function CalabashCard({ data }: CalabashCardProps) {
                           <br />
                           {page < pages ? (
                             <>
-                              下一页：<b>#mc数据坞 {page + 1}</b> ·{' '}
+                              下一页：<b>/mc数据坞 {page + 1}</b> ·{' '}
                             </>
                           ) : null}
-                          发送 <b>#mc数据坞 页码</b> 查看其他声骸，每页 {PAGE_SIZE} 种。
+                          发送 <b>/mc数据坞 页码</b> 查看其他声骸，每页 {PAGE_SIZE} 种。
                         </>
                       )}
                     </div>
@@ -496,7 +496,7 @@ export default function CalabashCard({ data }: CalabashCardProps) {
             </>
           )}
           <footer className='bank-footer'>
-            <span>✦ #mc数据坞 · 声骸收集档案</span>
+            <span>✦ /mc数据坞 · 声骸收集档案</span>
             <small>鸣潮助手 · 以库街区返回数据为准</small>
           </footer>
         </div>

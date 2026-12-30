@@ -22,8 +22,8 @@ test('ascending and unordered month lists select the latest available month; his
   assert.equal(selectMonth([...months, { title: '10月', index: 202710 }], '10月').index, 202710);
   assert.equal(JSON.stringify(months), before);
   for (const alias of ['星声', '星声统计', '资源统计', 'xx']) {
-    assert.equal(routeRules.period.exec(`#mc${alias}`)?.[2], '');
-    assert.equal(selectMonth(months, routeRules.period.exec(`#mc${alias} 10月`)?.[2]).index, 202610);
+    assert.equal(routeRules.period.exec(`/mc${alias}`)?.[2], '');
+    assert.equal(selectMonth(months, routeRules.period.exec(`/mc${alias} 10月`)?.[2]).index, 202610);
   }
 });
 

@@ -205,7 +205,7 @@ export default function MatrixCard({ data }: { data: { uid: string; matrix: Matr
               ))}
             </div>
           )}
-          <footer className='matrix-footer'>{modeId === undefined ? '队伍详情　#mc奇点扩张　·　#mc稳态协议' : '矩阵总览　#mc矩阵'}</footer>
+          <footer className='matrix-footer'>{modeId === undefined ? '队伍详情　/mc奇点扩张　·　/mc稳态协议' : '矩阵总览　/mc矩阵'}</footer>
         </div>
       </main>
     </HTML>

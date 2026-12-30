@@ -40,23 +40,23 @@ export const HELP_DATA: HelpCategory[] = [
   {
     title: '常用查询',
     items: [
-      { rule: 'stamina', name: '体力便笺', command: '#mc体力', icon: ICON_STAMINA },
-      { rule: 'chardetail', name: '角色面板', command: '#mc查询 今汐', input: '#mc查询 ', icon: ICON_PANEL },
-      { rule: 'charlist', name: '角色练度', command: '#mc练度', icon: COMMAND_ICONS, sprite: '11.1% 11.1%' },
-      { rule: 'explore', name: '探索进度', command: '#mc探索度', icon: ICON_EXPLORE },
-      { rule: 'tower', name: '深塔 · 深境区', command: '#mc深塔', icon: ICON_TOWER },
-      { rule: 'period', name: '资源月报', command: '#mc星声', icon: ICON_PERIOD }
+      { rule: 'stamina', name: '体力便笺', command: '/mc体力', icon: ICON_STAMINA },
+      { rule: 'chardetail', name: '角色面板', command: '/mc查询 今汐', input: '/mc查询 ', icon: ICON_PANEL },
+      { rule: 'charlist', name: '角色练度', command: '/mc练度', icon: COMMAND_ICONS, sprite: '11.1% 11.1%' },
+      { rule: 'explore', name: '探索进度', command: '/mc探索度', icon: ICON_EXPLORE },
+      { rule: 'tower', name: '深塔 · 深境区', command: '/mc深塔', icon: ICON_TOWER },
+      { rule: 'period', name: '资源月报', command: '/mc星声', icon: ICON_PERIOD }
     ]
   },
   {
     title: '记录与资讯',
     items: [
-      { rule: 'sign', name: '签到记录', command: '#mc签到日历', icon: ICON_SIGN },
-      { rule: 'coin', name: '库街区积分', command: '#mc库洛币', icon: ICON_COIN },
-      { rule: 'announce', name: '游戏公告', command: '#mc公告', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
-      { rule: 'pool', name: '当前卡池', command: '#mc卡池', icon: ICON_POOL },
-      { rule: 'refresh', name: '刷新数据', command: '#mc刷新面板', icon: COMMAND_ICONS, sprite: '11.1% 88.9%' },
-      { rule: 'bind', name: '我的账号', command: '#mc查看', icon: COMMAND_ICONS, sprite: '88.9% 88.9%' }
+      { rule: 'sign', name: '签到记录', command: '/mc签到日历', icon: ICON_SIGN },
+      { rule: 'coin', name: '库街区积分', command: '/mc库洛币', icon: ICON_COIN },
+      { rule: 'announce', name: '游戏公告', command: '/mc公告', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
+      { rule: 'pool', name: '当前卡池', command: '/mc卡池', icon: ICON_POOL },
+      { rule: 'refresh', name: '刷新数据', command: '/mc刷新面板', icon: COMMAND_ICONS, sprite: '11.1% 88.9%' },
+      { rule: 'bind', name: '我的账号', command: '/mc查看', icon: COMMAND_ICONS, sprite: '88.9% 88.9%' }
     ]
   }
 ];
@@ -65,37 +65,37 @@ export const MORE_HELP_DATA: HelpCategory[] = [
   {
     title: '账号管理',
     items: [
-      { rule: 'login', name: '网页登录', command: '#mc登录', icon: ICON_LOGIN, private: true },
-      { rule: 'bind', name: '绑定特征码', command: '#mc绑定 123456789', input: '#mc绑定 ', icon: ICON_BIND },
-      { rule: 'bind', name: '切换账号', command: '#mc切换 123456789', input: '#mc切换 ', icon: ICON_SWITCH },
-      { rule: 'bind', name: '解绑账号', command: '#mc解绑 123456789', input: '#mc解绑 ', icon: ICON_DELETE }
+      { rule: 'login', name: '网页登录', command: '/mc登录', icon: ICON_LOGIN, private: true },
+      { rule: 'bind', name: '绑定特征码', command: '/mc绑定 123456789', input: '/mc绑定 ', icon: ICON_BIND },
+      { rule: 'bind', name: '切换账号', command: '/mc切换 123456789', input: '/mc切换 ', icon: ICON_SWITCH },
+      { rule: 'bind', name: '解绑账号', command: '/mc解绑 123456789', input: '/mc解绑 ', icon: ICON_DELETE }
     ]
   },
   {
     title: '补充指令',
     items: [
-      { rule: 'calabash', name: '数据坞', command: '#mc数据坞', icon: ICON_CALABASH },
-      { rule: 'matrix', name: '终焉矩阵', command: '#mc矩阵', icon: ICON_MATRIX },
-      { rule: 'sign', name: '每日签到', command: '#mc签到', icon: ICON_SIGN },
-      { rule: 'token', name: '添加凭据', command: '#mc添加token <Token>,<DID>', input: '#mc添加token ', icon: ICON_ADD_TOKEN, private: true },
-      { rule: 'token', name: '删除凭据', command: '#mc删除token 123456789', input: '#mc删除token ', icon: ICON_DEL_TOKEN, private: true }
+      { rule: 'calabash', name: '数据坞', command: '/mc数据坞', icon: ICON_CALABASH },
+      { rule: 'matrix', name: '终焉矩阵', command: '/mc矩阵', icon: ICON_MATRIX },
+      { rule: 'sign', name: '每日签到', command: '/mc签到', icon: ICON_SIGN },
+      { rule: 'token', name: '添加凭据', command: '/mc添加token <Token>,<DID>', input: '/mc添加token ', icon: ICON_ADD_TOKEN, private: true },
+      { rule: 'token', name: '删除凭据', command: '/mc删除token 123456789', input: '/mc删除token ', icon: ICON_DEL_TOKEN, private: true }
     ]
   },
   {
     title: '分区与详情',
     items: [
-      { rule: 'tower', name: '深塔 · 超载区', command: '#mc深塔 超载区', icon: ICON_TOWER },
-      { rule: 'tower', name: '深塔 · 实验区', command: '#mc深塔 实验区', icon: ICON_TOWER },
-      { rule: 'tower', name: '深塔 · 稳定区', command: '#mc深塔 稳定区', icon: ICON_TOWER },
-      { rule: 'matrix', name: '奇点扩张', command: '#mc奇点扩张', icon: ICON_MATRIX },
-      { rule: 'matrix', name: '稳态协议', command: '#mc稳态协议', icon: ICON_MATRIX },
-      { rule: 'period', name: '历史月报（月份）', command: '#mc星声 10月', input: '#mc星声 ', icon: ICON_PERIOD },
-      { rule: 'calabash', name: '数据坞（页码）', command: '#mc数据坞 2', input: '#mc数据坞 ', icon: ICON_CALABASH },
-      { rule: 'announce', name: '活动速递', command: '#mc公告 活动', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
-      { rule: 'announce', name: '游戏资讯', command: '#mc公告 资讯', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
-      { rule: 'announce', name: '公告原文（编号）', command: '#mc公告 1', input: '#mc公告 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
-      { rule: 'announce', name: '活动原文（编号）', command: '#mc公告 活动 1', input: '#mc公告 活动 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
-      { rule: 'announce', name: '资讯原文（编号）', command: '#mc公告 资讯 1', input: '#mc公告 资讯 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' }
+      { rule: 'tower', name: '深塔 · 超载区', command: '/mc深塔 超载区', icon: ICON_TOWER },
+      { rule: 'tower', name: '深塔 · 实验区', command: '/mc深塔 实验区', icon: ICON_TOWER },
+      { rule: 'tower', name: '深塔 · 稳定区', command: '/mc深塔 稳定区', icon: ICON_TOWER },
+      { rule: 'matrix', name: '奇点扩张', command: '/mc奇点扩张', icon: ICON_MATRIX },
+      { rule: 'matrix', name: '稳态协议', command: '/mc稳态协议', icon: ICON_MATRIX },
+      { rule: 'period', name: '历史月报（月份）', command: '/mc星声 10月', input: '/mc星声 ', icon: ICON_PERIOD },
+      { rule: 'calabash', name: '数据坞（页码）', command: '/mc数据坞 2', input: '/mc数据坞 ', icon: ICON_CALABASH },
+      { rule: 'announce', name: '活动速递', command: '/mc公告 活动', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
+      { rule: 'announce', name: '游戏资讯', command: '/mc公告 资讯', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
+      { rule: 'announce', name: '公告原文（编号）', command: '/mc公告 1', input: '/mc公告 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
+      { rule: 'announce', name: '活动原文（编号）', command: '/mc公告 活动 1', input: '/mc公告 活动 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' },
+      { rule: 'announce', name: '资讯原文（编号）', command: '/mc公告 资讯 1', input: '/mc公告 资讯 ', icon: COMMAND_ICONS, sprite: '88.9% 11.1%' }
     ]
   }
 ];
@@ -451,15 +451,17 @@ export default function WuwaHelp({ more = false }: { more?: boolean }) {
             <div className='help-footer-entry'>
               <span className='help-footer-icon'>✦</span>
               <span>{more ? '常用指令' : '私聊登录'}</span>
-              <code>{more ? '#mc帮助' : '#mc登录'}</code>
+              <code>{more ? '/mc帮助' : '/mc登录'}</code>
             </div>
             <div className='help-footer-entry'>
               <span>»</span>
               <span>{more ? '凭据仅限本人' : '更多指令'}</span>
-              {!more && <code>#mc更多帮助</code>}
+              {!more && <code>/mc更多帮助</code>}
             </div>
           </div>
-          <div className='help-footer-note'>{more ? MORE_HELP_NOTES.map(note => <div key={note}>{note}</div>) : '群内先 @机器人，示例：#mc体力'}</div>
+          <div className='help-footer-note'>
+            {more ? MORE_HELP_NOTES.map(note => <div key={note}>{note}</div>) : '群内先 @机器人，发送 /鸣潮体力 或 /mc体力'}
+          </div>
         </footer>
       </main>
     </HTML>

@@ -14,7 +14,7 @@ export default async (e: EventsEnum) => {
   const query = parseAnnQuery(routeRules.announce.exec(event.MessageText)?.[2] ?? '');
 
   if (!query) {
-    await sendText(event, '用法：#mc公告、#mc公告 活动、#mc公告 资讯\n查看原文：先查询列表，再发送 #mc公告 1 或 #mc公告 活动 1', 'announce');
+    await sendText(event, '用法：/mc公告、/mc公告 活动、/mc公告 资讯\n查看原文：先查询列表，再发送 /mc公告 1 或 /mc公告 活动 1', 'announce');
 
     return;
   }

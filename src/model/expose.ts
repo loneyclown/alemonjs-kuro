@@ -209,7 +209,7 @@ function accountAction(
         const credentials = await getCookie(uid, owner);
 
         if (!credentials) {
-          return { status: 'not_logged_in', message: '请私聊发送 #mc登录 重新登录', uid };
+          return { status: 'not_logged_in', message: '请私聊发送 /mc登录 重新登录', uid };
         }
         context.signal.throwIfAborted();
         const data = await query({ uid, owner, cookie: credentials.cookie, signal: context.signal }, input);
@@ -232,7 +232,7 @@ export const wavesExpose = Expose.create().provide({
   name: WAVES_PROTOCOL,
   version: '1',
   displayName: '鸣潮助手',
-  entryCommand: '#mc帮助',
+  entryCommand: '/mc帮助',
   description: '鸣潮账号只读查询；账号身份取自当前聊天用户，不接受其他用户标识或凭据。',
   actions: {
     help: Expose.action<null, { name: string; commands: { name: string; command: string; private: boolean }[] }>({
