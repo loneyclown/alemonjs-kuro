@@ -1,4 +1,5 @@
-import { createEvent, type EventsEnum, Format, useMessage } from 'alemonjs';
+import { sendText } from './cardReply';
+import { createEvent, type EventsEnum } from 'alemonjs';
 
 export async function withProcessingFeedback<T>(work: () => Promise<T>, notify: () => Promise<unknown>, delayMs = 2000) {
   const timer = setTimeout(() => {
@@ -22,16 +23,11 @@ export function processingLazy(loader: () => Promise<{ default: (event: EventsEn
         event: e,
         selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
       });
-      const [message] = useMessage(event);
 
       return await withProcessingFeedback(
         async () => (await loader()).default(e),
         async () => {
-          const format = Format.create();
-
-          format.addText(`[鸣潮] ${text}`);
-
-          await message.send({ format });
+          await sendText(event, `${text}`, 'processing');
         }
       );
     });

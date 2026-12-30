@@ -57,7 +57,7 @@ export default async (e: EventsEnum) => {
   const { charName, queryType } = parseWikiQuery(text);
 
   if (!charName) {
-    md.addText('[鸣潮] 请输入角色名，例如: #mc吟霖技能  #mc安可共鸣链  #mc鉴心攻略');
+    md.addText('请输入角色名，例如: #mc吟霖技能  #mc安可共鸣链  #mc鉴心攻略');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -67,7 +67,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -77,7 +77,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效');
+    md.addText('未添加Token或Token已失效');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -90,7 +90,7 @@ export default async (e: EventsEnum) => {
   const roleResp = await apiRoleData(uid, cookie, userId);
 
   if (!roleResp.success || !roleResp.data?.roleList) {
-    md.addText('[鸣潮] 角色数据获取失败');
+    md.addText('角色数据获取失败');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -110,7 +110,7 @@ export default async (e: EventsEnum) => {
   const matchedRole = candidates[0];
 
   if (!matchedRole) {
-    md.addText(`[鸣潮] 未找到角色「${charName}」，请检查角色名是否正确`);
+    md.addText(`未找到角色「${charName}」，请检查角色名是否正确`);
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -122,7 +122,7 @@ export default async (e: EventsEnum) => {
   const detailResp = await apiRoleDetail(uid, cookie, userId, matchedRole.roleId);
 
   if (!detailResp.success || !detailResp.data) {
-    md.addText(`[鸣潮] 角色「${matchedRole.roleName}」详情获取失败`);
+    md.addText(`角色「${matchedRole.roleName}」详情获取失败`);
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -138,7 +138,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] Wiki卡片渲染失败');
+    md.addText('Wiki卡片渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

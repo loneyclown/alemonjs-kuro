@@ -1,9 +1,9 @@
-import { sendCard } from '@src/model/cardReply';
+import { sendCard, sendText } from '@src/model/cardReply';
 import { routeRules } from '@src/constants/kuro';
 import MatrixCard from '@src/img/views/MatrixCard';
 import { apiMatrixDetail, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
-import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
+import { createEvent, EventsEnum } from 'alemonjs';
 import { renderComponentIsHtmlToBuffer } from 'jsxp';
 
 export default async (e: EventsEnum) => {
@@ -11,22 +11,11 @@ export default async (e: EventsEnum) => {
     event: e,
     selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
   });
-  const [message] = useMessage(event);
   const userId = event.UserKey;
-  const reply = (text: string) => {
-    const format = Format.create();
-    const md = Format.createMarkdown();
-
-    md.addText(text);
-    format.addMarkdown(md);
-
-    return message.send({ format });
-  };
-
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    await reply('[鸣潮] 请私聊发送 #mc登录 绑定游戏账号');
+    await sendText(event, '请私聊发送 #mc登录 绑定游戏账号', 'credentials');
 
     return;
   }
@@ -34,7 +23,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    await reply('[鸣潮] 未找到有效凭据，请私聊发送 #mc登录');
+    await sendText(event, '未找到有效凭据，请私聊发送 #mc登录', 'credentials');
 
     return;
   }
@@ -42,12 +31,12 @@ export default async (e: EventsEnum) => {
   const resp = await apiMatrixDetail(uid, ckResult.cookie, userId);
 
   if (!resp.success) {
-    await reply('[鸣潮] 库街区矩阵查询失败，请稍后重试，或私聊发送 #mc登录 更新凭据');
+    await sendText(event, '库街区矩阵查询失败，请稍后重试，或私聊发送 #mc登录 更新凭据', 'credentials');
 
     return;
   }
   if (!resp.data) {
-    await reply('[鸣潮] 库街区暂未返回终焉矩阵数据');
+    await sendText(event, '库街区暂未返回终焉矩阵数据', 'matrix');
 
     return;
   }
@@ -57,7 +46,7 @@ export default async (e: EventsEnum) => {
   const img = await renderComponentIsHtmlToBuffer(MatrixCard, { data: { uid, matrix: resp.data, modeId } });
 
   if (typeof img === 'boolean') {
-    await reply('[鸣潮] 终焉矩阵卡片渲染失败');
+    await sendText(event, '终焉矩阵卡片渲染失败', 'matrix');
 
     return;
   }

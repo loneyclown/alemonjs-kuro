@@ -37,14 +37,14 @@ export default async (e: EventsEnum) => {
   }
 
   if (codes.length === 0) {
-    md.addText('[鸣潮] 当前暂无可用兑换码\n请访问库街区查看最新活动');
+    md.addText('当前暂无可用兑换码\n请访问库街区查看最新活动');
     format.addMarkdown(md);
     void message.send({ format });
 
     return;
   }
 
-  let text = '[鸣潮] 可用兑换码:\n';
+  let text = '可用兑换码:\n';
 
   for (const c of codes) {
     text += `\n${c.code}`;

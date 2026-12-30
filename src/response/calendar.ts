@@ -35,7 +35,7 @@ export default async (e: EventsEnum) => {
   const resp = await apiWikiHome();
 
   if (!resp.success || !resp.data) {
-    md.addText(`[鸣潮] 活动日历获取失败: ${resp.msg || '未知错误'}`);
+    md.addText(`活动日历获取失败: ${resp.msg || '未知错误'}`);
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -104,7 +104,7 @@ export default async (e: EventsEnum) => {
   }
 
   if (events.length === 0) {
-    md.addText('[鸣潮] 当前日历无数据');
+    md.addText('当前日历无数据');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -114,7 +114,7 @@ export default async (e: EventsEnum) => {
   const img = await renderComponentIsHtmlToBuffer(CalendarCard, { data: { events } });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 日历渲染失败');
+    md.addText('日历渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

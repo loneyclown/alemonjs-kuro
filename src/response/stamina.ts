@@ -1,8 +1,8 @@
-import { sendCard } from '@src/model/cardReply';
+import { sendCard, sendText } from '@src/model/cardReply';
 import StaminaCard from '@src/img/views/StaminaCard';
 import { apiBaseInfo, apiDailyInfo, apiMineV2, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
-import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
+import { createEvent, EventsEnum } from 'alemonjs';
 import { renderComponentIsHtmlToBuffer } from 'jsxp';
 
 export default async (e: EventsEnum) => {
@@ -10,18 +10,12 @@ export default async (e: EventsEnum) => {
     event: e,
     selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
   });
-  const [message] = useMessage(event);
   const userId = event.UserKey;
-
-  const format = Format.create();
-  const md = Format.createMarkdown();
 
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '请先绑定特征码: #mc绑定123456789', 'credentials');
 
     return;
   }
@@ -29,9 +23,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效\n请私聊发送 #mc登录 重新登录');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '未添加Token或Token已失效\n请私聊发送 #mc登录 重新登录', 'credentials');
 
     return;
   }
@@ -42,17 +34,13 @@ export default async (e: EventsEnum) => {
   const [dailyResp, baseResp, mineResp] = await Promise.all([apiDailyInfo(uid, cookie, userId), apiBaseInfo(uid, cookie, userId), apiMineV2(cookie)]);
 
   if (!dailyResp.success || !dailyResp.data) {
-    md.addText(`[鸣潮] 体力查询失败: ${dailyResp.msg || '未知错误'}`);
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, `体力查询失败: ${dailyResp.msg || '未知错误'}`, 'stamina');
 
     return;
   }
 
   if (!baseResp.success || !baseResp.data) {
-    md.addText(`[鸣潮] 基础信息查询失败: ${baseResp.msg || '未知错误'}`);
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, `基础信息查询失败: ${baseResp.msg || '未知错误'}`, 'stamina');
 
     return;
   }
@@ -67,9 +55,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 体力卡片渲染失败');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '体力卡片渲染失败', 'stamina');
 
     return;
   }

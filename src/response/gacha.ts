@@ -135,14 +135,14 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
     return;
   }
 
-  md.addText('[鸣潮] 正在查询抽卡记录，请稍候...');
+  md.addText('正在查询抽卡记录，请稍候...');
   format.addMarkdown(md);
   void message.send({ format });
 
@@ -152,7 +152,7 @@ export default async (e: EventsEnum) => {
     const fmt2 = Format.create();
     const md2 = Format.createMarkdown();
 
-    md2.addText('[鸣潮] 未查询到抽卡记录。可能原因：\n1. 抽卡记录需要在游戏内打开过调谐界面\n2. 该UID无抽卡数据');
+    md2.addText('未查询到抽卡记录。可能原因：\n1. 抽卡记录需要在游戏内打开过调谐界面\n2. 该UID无抽卡数据');
     fmt2.addMarkdown(md2);
     void message.send({ format: fmt2 });
 
@@ -167,7 +167,7 @@ export default async (e: EventsEnum) => {
     const fmt2 = Format.create();
     const md2 = Format.createMarkdown();
 
-    md2.addText('[鸣潮] 抽卡统计卡片渲染失败');
+    md2.addText('抽卡统计卡片渲染失败');
     fmt2.addMarkdown(md2);
     void message.send({ format: fmt2 });
 

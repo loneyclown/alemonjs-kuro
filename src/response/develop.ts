@@ -25,7 +25,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -35,7 +35,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效');
+    md.addText('未添加Token或Token已失效');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -51,7 +51,7 @@ export default async (e: EventsEnum) => {
   const ownedResp = await apiOwnedRoleInfo(uid, cookie, userId);
 
   if (!ownedResp.success || !ownedResp.data) {
-    md.addText('[鸣潮] 获取角色培养数据失败');
+    md.addText('获取角色培养数据失败');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -61,7 +61,7 @@ export default async (e: EventsEnum) => {
   const ownedRoles = ownedResp.data?.roleInfoList ?? [];
 
   if (ownedRoles.length === 0) {
-    md.addText('[鸣潮] 未找到已拥有角色');
+    md.addText('未找到已拥有角色');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -89,7 +89,7 @@ export default async (e: EventsEnum) => {
   const costResp = await apiBatchRoleCost(uid, cookie, userId, contentList);
 
   if (!costResp.success || !costResp.data?.costList) {
-    md.addText('[鸣潮] 培养成本计算失败');
+    md.addText('培养成本计算失败');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -125,7 +125,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 培养卡片渲染失败');
+    md.addText('培养卡片渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

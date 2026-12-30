@@ -29,7 +29,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -39,7 +39,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效');
+    md.addText('未添加Token或Token已失效');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -51,7 +51,7 @@ export default async (e: EventsEnum) => {
   const [roleResp, baseResp] = await Promise.all([apiRoleData(uid, cookie, userId), apiBaseInfo(uid, cookie, userId)]);
 
   if (!roleResp.success || !roleResp.data?.roleList?.length) {
-    md.addText('[鸣潮] 角色列表为空');
+    md.addText('角色列表为空');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -96,7 +96,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 排行卡片渲染失败');
+    md.addText('排行卡片渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

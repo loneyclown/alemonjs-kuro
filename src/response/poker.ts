@@ -18,7 +18,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -28,7 +28,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效');
+    md.addText('未添加Token或Token已失效');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -40,7 +40,7 @@ export default async (e: EventsEnum) => {
   const [moreResp, baseResp, mineResp] = await Promise.all([apiMoreActivity(uid, cookie, userId), apiBaseInfo(uid, cookie, userId), apiMineV2(cookie)]);
 
   if (!moreResp.success || !moreResp.data?.phantomBattle) {
-    md.addText('[鸣潮] 激斗数据获取失败或未解锁');
+    md.addText('激斗数据获取失败或未解锁');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -57,7 +57,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 激斗卡片渲染失败');
+    md.addText('激斗卡片渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

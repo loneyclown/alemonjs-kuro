@@ -1,24 +1,19 @@
+import { sendText } from '@src/model/cardReply';
 import { apiRefresh, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
-import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
+import { createEvent, EventsEnum } from 'alemonjs';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({
     event: e,
     selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
   });
-  const [message] = useMessage(event);
   const userId = event.UserKey;
-
-  const format = Format.create();
-  const md = Format.createMarkdown();
 
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '请先绑定特征码: #mc绑定123456789', 'credentials');
 
     return;
   }
@@ -26,9 +21,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效\n请使用 #mc登录 手机号 验证码 重新登录');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '未添加Token或Token已失效\n请私聊发送 #mc登录 重新登录', 'credentials');
 
     return;
   }
@@ -37,12 +30,7 @@ export default async (e: EventsEnum) => {
 
   const refreshResp = await apiRefresh(uid, cookie, userId);
 
-  if (refreshResp.success) {
-    md.addText('[鸣潮] 面板数据刷新成功');
-  } else {
-    md.addText(`[鸣潮] 面板刷新失败: ${refreshResp.msg || '未知错误'}`);
-  }
+  const result = refreshResp.success ? '面板数据刷新成功' : `面板刷新失败: ${refreshResp.msg || '未知错误'}`;
 
-  format.addMarkdown(md);
-  void message.send({ format });
+  await sendText(event, result, 'refresh');
 };

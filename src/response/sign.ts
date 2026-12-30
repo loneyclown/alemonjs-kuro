@@ -1,10 +1,10 @@
-import { sendCard } from '@src/model/cardReply';
+import { sendCard, sendText } from '@src/model/cardReply';
 import SignCard from '@src/img/views/SignCard';
 import { routeRules } from '@src/constants/kuro';
 import { apiMineV2, apiSignIn, apiSignInit, getCookie } from '@src/model/api';
 import type { SignInitResp } from '@src/model/types';
 import { getActiveUid } from '@src/model/db';
-import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
+import { createEvent, EventsEnum } from 'alemonjs';
 import { renderComponentIsHtmlToBuffer } from 'jsxp';
 
 // 同一进程内避免同一角色因并发指令重复提交。
@@ -52,10 +52,7 @@ export default async (e: EventsEnum) => {
     event: e,
     selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
   });
-  const [message] = useMessage(event);
   const userId = event.UserKey;
-  const format = Format.create();
-  const md = Format.createMarkdown();
 
   const command = routeRules.sign.exec(event.MessageText)?.[1];
 
@@ -66,9 +63,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先登录：#mc登录');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '请先登录：#mc登录', 'credentials');
 
     return;
   }
@@ -76,19 +71,13 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效，请私聊发送 #mc登录');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '未添加Token或Token已失效，请私聊发送 #mc登录', 'credentials');
 
     return;
   }
 
   if (command === '签到' || command === 'qd') {
-    const send = (text: string) => {
-      format.addText(`[鸣潮] ${text}`);
-
-      return message.send({ format });
-    };
+    const send = (text: string) => sendText(event, `${text}`, 'signed');
 
     if (signing.has(uid)) {
       await send('签到处理中，请稍候。');
@@ -112,9 +101,7 @@ export default async (e: EventsEnum) => {
   const initResp = await apiSignInit(uid, ckResult.cookie, userId);
 
   if (!initResp.success || !initResp.data) {
-    md.addText(`[鸣潮] 签到日历获取失败：${initResp.msg || '未知错误'}`);
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, `签到日历获取失败：${initResp.msg || '未知错误'}`, 'sign');
 
     return;
   }
@@ -122,9 +109,7 @@ export default async (e: EventsEnum) => {
   const img = await renderComponentIsHtmlToBuffer(SignCard, { data: { uid, sign: initResp.data, signMsg: '' } });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 签到日历渲染失败');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '签到日历渲染失败', 'sign');
 
     return;
   }

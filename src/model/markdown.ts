@@ -59,7 +59,7 @@ export async function trySendCommandMarkdown(event: EventsEnum, content: Command
   const [message] = useMessage(event);
 
   if (config['qq-bot']?.markdownToText === true) {
-    const format = Format.create().addText('[鸣潮] Markdown帮助已开启，请先将 qq-bot.markdownToText 改为 false 后重试。');
+    const format = Format.create().addText('Markdown帮助已开启，请先将 qq-bot.markdownToText 改为 false 后重试。');
 
     await message.send({ format });
 
@@ -75,7 +75,7 @@ export async function trySendCommandMarkdown(event: EventsEnum, content: Command
   } catch {
     // 失败时仍由图片帮助提供可用入口，不记录上游响应或消息内容。
   }
-  logger.warn('[鸣潮] Markdown帮助发送失败，回退图片；请检查QQ自定义Markdown权限。');
+  logger.warn('Markdown帮助发送失败，回退图片；请检查QQ自定义Markdown权限。');
 
   return false;
 }

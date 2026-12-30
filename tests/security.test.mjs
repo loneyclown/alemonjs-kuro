@@ -33,7 +33,13 @@ const format = () => ({
   addMarkdown(value) {
     this.text += value.text;
   },
-  addImage() {}
+  addImage(image) {
+    this.image = image;
+  },
+  addButtonGroup(group) {
+    this.buttons = group.buttons;
+    return this;
+  }
 });
 state.format = format;
 const stubs = {
@@ -41,15 +47,19 @@ const stubs = {
   alemonjs: `
     export const getConfigValue = () => globalThis.__kuroSecurityTest.config;
     export const EventsEnum = {};
+    export const ResultCode = { Ok: 2000, Fail: 4000 };
     export const createEvent = ({ event }) => event;
     export const Format = {
       create: () => globalThis.__kuroSecurityTest.format(),
+      createButtonGroup: () => ({ buttons: [], addRow() {}, addButton(label, data) { this.buttons.push(data); } }),
       createMarkdown: () => globalThis.__kuroSecurityTest.format()
     };
     export const useMessage = () => [{ send: async ({ format }) => {
       globalThis.__kuroSecurityTest.sent.push(format.text);
+      globalThis.__kuroSecurityTest.formats.push(format);
+      return globalThis.__kuroSecurityTest.result;
     } }];`,
-  jsxp: 'export const renderComponentIsHtmlToBuffer = async () => { globalThis.__kuroSecurityTest.onRender?.(); return false; };',
+  jsxp: 'export const renderComponentIsHtmlToBuffer = async () => globalThis.__kuroSecurityTest.onRender?.() ?? false;',
   signCard: 'export default function Card() {}',
   loginCard: 'export default function Card() {} export const generateQrDataUrl = async () => "";'
 };
@@ -123,6 +133,8 @@ await test('credential ownership, deletion and disclosure regressions', async t 
     state.onRequest = null;
     state.respond = null;
     state.onRender = null;
+    state.formats = [];
+    state.result = undefined;
     state.config = { 'alemonjs-kuro': { login: { port: 0, host: '127.0.0.1', publicUrl: 'http://127.0.0.1:0' } } };
   });
 
@@ -315,16 +327,42 @@ await test('credential ownership, deletion and disclosure regressions', async t 
     );
   });
 
-  await t.test('private login sends its link before rendering the QR image', async () => {
-    let rendered = false;
+  await t.test('private login sends the link, image and fixed buttons together', async () => {
+    state.onRender = () => Buffer.from('qr');
+    await loginHandler(event('#mc登录'));
+    assert.equal(sent.length, 1);
+    assert.match(sent[0], /http:\/\/127\.0\.0\.1:\d+\/kuro\/login\/[a-f0-9]{48}/);
+    assert.equal(state.formats[0].image.toString(), 'qr');
+    assert.deepEqual(state.formats[0].buttons, ['#mc查看', '#mc帮助']);
+  });
+
+  await t.test('failed rendering falls back to a single usable link', async () => {
     state.onRender = () => {
-      rendered = true;
-      assert.equal(sent.length, 1);
-      assert.match(sent[0], /http:\/\/127\.0\.0\.1:\d+\/kuro\/login\/[a-f0-9]{48}/);
+      throw new Error('render failed');
     };
     await loginHandler(event('#mc登录'));
-    assert.equal(rendered, true);
-    assert.equal(sent.length, 1, 'a failed image must not hide or duplicate the working login link');
+    assert.equal(sent.length, 1);
+    assert.match(sent[0], /\/kuro\/login\/[a-f0-9]{48}/);
+    assert.equal(state.formats[0].image, undefined);
+    assert.deepEqual(state.formats[0].buttons, ['#mc查看', '#mc帮助']);
+  });
+
+  await t.test('confirmed upload failure retries only the caption', async () => {
+    state.result = [{ media: { stage: 'prepare' }, message: '媒体上传失败' }];
+    state.onRender = () => Buffer.from('qr');
+    await loginHandler(event('#mc登录'));
+    assert.equal(sent.length, 2);
+    assert.equal(sent[0], sent[1]);
+    assert.equal(state.formats[1].image, undefined);
+  });
+
+  await t.test('a newer login invalidates the pending QR before delivery', async () => {
+    state.onRender = async () => {
+      await createLoginSession(alice, async () => {});
+      return Buffer.from('stale');
+    };
+    await loginHandler(event('#mc登录'));
+    assert.equal(sent.length, 0);
   });
 
   await t.test('explicit public origin is preserved instead of using a local interface', async () => {

@@ -177,7 +177,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       sessions.delete(token);
       reply(res, 200, { success: true, uid: result.uid });
       // 网页完成后通知原聊天；通知失败不回滚已经保存的登录态。
-      await session.notify(`[鸣潮] 登录成功！\n特征码：${result.uid}\n发送 #mc体力 开始查询`).catch(() => {});
+      await session.notify(`登录成功！\n特征码：${result.uid}\n发送 #mc体力 开始查询`).catch(() => {});
     }
   } catch (error) {
     if (!res.writableEnded) {
@@ -287,6 +287,12 @@ export async function createLoginSession(userId: string, notify: LoginSession['n
   });
 
   return `${publicUrl}/kuro/login/${token}`;
+}
+
+export function isLoginSessionActive(userId: string, url: string) {
+  const session = sessions.get(url.slice(url.lastIndexOf('/') + 1));
+
+  return session?.userId === userId && session.expiresAt > Date.now();
 }
 
 export function revokeLoginSessions(userId: string) {

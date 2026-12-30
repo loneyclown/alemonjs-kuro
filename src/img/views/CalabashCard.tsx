@@ -349,11 +349,17 @@ function Track({ value }: { value: number | null }) {
   );
 }
 
-export default function CalabashCard({ data }: CalabashCardProps) {
+export function calabashPage(data: CalabashCardProps['data']) {
   const bank = data.calabash ?? {};
   const entries = (Array.isArray(bank.phantomList) ? bank.phantomList : []).filter((item): item is CalabashPhantom => !!item?.phantom?.name);
-  const pages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
+  const pages = bank.isUnlock === false ? 1 : Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
   const page = Math.min(pages, Number.isSafeInteger(data.page) && (data.page ?? 0) > 0 ? data.page! : 1);
+
+  return { bank, entries, pages, page };
+}
+
+export default function CalabashCard({ data }: CalabashCardProps) {
+  const { bank, entries, pages, page } = calabashPage(data);
   const start = (page - 1) * PAGE_SIZE;
   const visible = entries.slice(start, start + PAGE_SIZE);
   const completed = entries.filter(item => count(item.star) !== null && (count(item.maxStar) ?? 0) > 0 && item.star! >= item.maxStar!).length;

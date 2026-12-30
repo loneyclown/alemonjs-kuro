@@ -18,7 +18,7 @@ export default async (e: EventsEnum) => {
   const uid = await getActiveUid(userId);
 
   if (!uid) {
-    md.addText('[鸣潮] 请先绑定特征码: #mc绑定123456789');
+    md.addText('请先绑定特征码: #mc绑定123456789');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -28,7 +28,7 @@ export default async (e: EventsEnum) => {
   const ckResult = await getCookie(uid, userId);
 
   if (!ckResult) {
-    md.addText('[鸣潮] 未添加Token或Token已失效\n请使用 #mc登录 手机号 验证码 重新登录');
+    md.addText('未添加Token或Token已失效\n请使用 #mc登录 手机号 验证码 重新登录');
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -40,7 +40,7 @@ export default async (e: EventsEnum) => {
   const [resp, baseResp, mineResp] = await Promise.all([apiSlashDetail(uid, cookie, userId), apiBaseInfo(uid, cookie, userId), apiMineV2(cookie)]);
 
   if (!resp.success || !resp.data) {
-    md.addText(`[鸣潮] 冥歌海墟查询失败: ${resp.msg || '未知错误'}`);
+    md.addText(`冥歌海墟查询失败: ${resp.msg || '未知错误'}`);
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -48,7 +48,7 @@ export default async (e: EventsEnum) => {
   }
 
   if (!baseResp.success || !baseResp.data) {
-    md.addText(`[鸣潮] 基础信息查询失败: ${baseResp.msg || '未知错误'}`);
+    md.addText(`基础信息查询失败: ${baseResp.msg || '未知错误'}`);
     format.addMarkdown(md);
     void message.send({ format });
 
@@ -60,7 +60,7 @@ export default async (e: EventsEnum) => {
   });
 
   if (typeof img === 'boolean') {
-    md.addText('[鸣潮] 冥歌海墟卡片渲染失败');
+    md.addText('冥歌海墟卡片渲染失败');
     format.addMarkdown(md);
     void message.send({ format });
 

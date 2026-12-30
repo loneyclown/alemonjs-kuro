@@ -1,7 +1,7 @@
-import { sendCard } from '@src/model/cardReply';
+import { sendCard, sendText } from '@src/model/cardReply';
 import kuroHelp, { HELP_DATA, MORE_HELP_DATA, MORE_HELP_NOTES } from '@src/img/views/Help';
 import { trySendCommandMarkdown } from '@src/model/markdown';
-import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
+import { createEvent, EventsEnum } from 'alemonjs';
 import { renderComponentIsHtmlToBuffer } from 'jsxp';
 
 export default async (e: EventsEnum) => {
@@ -10,7 +10,6 @@ export default async (e: EventsEnum) => {
     selects: ['private.message.create', 'message.create', 'interaction.create', 'private.interaction.create']
   });
 
-  const [message] = useMessage(event);
   const more = event.MessageText.endsWith('更多帮助');
   const isPrivate = event.name.startsWith('private.');
   const categories = more ? MORE_HELP_DATA : HELP_DATA;
@@ -42,12 +41,7 @@ export default async (e: EventsEnum) => {
   const img = await renderComponentIsHtmlToBuffer(kuroHelp, { more });
 
   if (typeof img === 'boolean') {
-    const format = Format.create();
-    const md = Format.createMarkdown();
-
-    md.addText('[鸣潮] 帮助图片加载失败，请稍后重试');
-    format.addMarkdown(md);
-    void message.send({ format });
+    await sendText(event, '帮助图片加载失败，请稍后重试', 'help');
 
     return;
   }
