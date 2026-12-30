@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import CoinCard from '@src/img/views/CoinCard';
 import { apiMineV2, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
@@ -59,6 +60,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'coin');
 };

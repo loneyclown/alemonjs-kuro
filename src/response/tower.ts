@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import TowerCard from '@src/img/views/TowerCard';
 import { routeRules } from '@src/constants/kuro';
 import { apiBaseInfo, apiMineV2, apiTowerDetail, getCookie } from '@src/model/api';
@@ -74,6 +75,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'tower');
 };

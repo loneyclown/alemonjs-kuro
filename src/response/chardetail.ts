@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import CharDetailCard from '@src/img/views/CharDetailCard';
 import { apiBaseInfo, apiMineV2, apiRoleData, apiRoleDetail, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
@@ -116,6 +117,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'chardetail');
 };

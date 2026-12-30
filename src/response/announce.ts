@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import AnnCard from '@src/img/views/AnnCard';
 import { routeRules } from '@src/constants/kuro';
 import { apiAnnList } from '@src/model/api';
@@ -61,6 +62,6 @@ export default async (e: EventsEnum) => {
 
     return;
   }
-  await message.send({ format: Format.create().addImage(image) });
+  await sendCard(event, image, 'announce');
   rememberAnnList(scope, query.category, items);
 };

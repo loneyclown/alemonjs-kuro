@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import kuroHelp, { HELP_DATA, MORE_HELP_DATA, MORE_HELP_NOTES } from '@src/img/views/Help';
 import { trySendCommandMarkdown } from '@src/model/markdown';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
@@ -51,8 +52,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  const format = Format.create();
-
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, more ? 'more' : 'help');
 };

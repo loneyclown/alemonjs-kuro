@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
 import LoginHelpCard, { generateQrDataUrl } from '@src/img/views/LoginHelpCard';
 import { LoginError, loginWithCode } from '@src/model/login';
@@ -34,11 +35,9 @@ export default async (e: EventsEnum) => {
       await sendText(`[鸣潮] 打开专属登录页，完成滑块和短信验证。\n${loginUrl}\n链接3分钟有效，请勿转发。正在生成二维码，也可直接打开链接登录。`);
       const qrDataUrl = await generateQrDataUrl(loginUrl);
       const img = await renderComponentIsHtmlToBuffer(LoginHelpCard, { data: { qrDataUrl, loginUrl } }).catch(() => false);
-      const format = Format.create();
 
       if (img && typeof img !== 'boolean') {
-        format.addImage(img);
-        await message.send({ format });
+        await sendCard(event, img, 'login');
       }
 
       return;

@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import PeriodCard from '@src/img/views/PeriodCard';
 import { routeRules } from '@src/constants/kuro';
 import { apiPeriodDetail, apiPeriodList, getCookie } from '@src/model/api';
@@ -97,6 +98,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'period');
 };

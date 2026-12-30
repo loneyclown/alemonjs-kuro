@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import SignCard from '@src/img/views/SignCard';
 import { routeRules } from '@src/constants/kuro';
 import { apiMineV2, apiSignIn, apiSignInit, getCookie } from '@src/model/api';
@@ -128,6 +129,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'sign');
 };

@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import CalabashCard from '@src/img/views/CalabashCard';
 import { apiCalabashData, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
@@ -59,6 +60,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'calabash');
 };

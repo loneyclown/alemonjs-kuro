@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import { routeRules } from '@src/constants/kuro';
 import MatrixCard from '@src/img/views/MatrixCard';
 import { apiMatrixDetail, getCookie } from '@src/model/api';
@@ -61,8 +62,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  const format = Format.create();
-
-  format.addImage(img);
-  await message.send({ format });
+  await sendCard(event, img, 'matrix');
 };

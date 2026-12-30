@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import PoolCard from '@src/img/views/PoolCard';
 import { apiWikiHome } from '@src/model/api';
 import { readPoolRounds } from '@src/model/pools';
@@ -44,6 +45,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'pool');
 };

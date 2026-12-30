@@ -1,3 +1,4 @@
+import { sendCard } from '@src/model/cardReply';
 import ExploreCard from '@src/img/views/ExploreCard';
 import { apiBaseInfo, apiExploreData, apiMineV2, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
@@ -72,6 +73,5 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  format.addImage(img);
-  void message.send({ format });
+  await sendCard(event, img, 'explore');
 };
