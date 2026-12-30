@@ -8,7 +8,6 @@ declare const navigation: {
     readonly credentials: readonly [readonly ["我的账号", "更多帮助"]];
     readonly refresh: readonly [readonly ["练度", "体力", "帮助"]];
     readonly signed: readonly [readonly ["签到日历", "库洛币", "帮助"]];
-    readonly processing: readonly [readonly ["帮助"]];
     readonly stamina: readonly [readonly ["练度", "探索度", "星声"], readonly ["签到日历", "库洛币", "帮助"]];
     readonly charlist: readonly [readonly ["体力", "数据坞", "帮助"]];
     readonly chardetail: readonly [readonly ["练度", "数据坞", "帮助"]];
