@@ -3,21 +3,21 @@ export declare const ANN_CATEGORIES: {
     readonly notice: {
         readonly key: "notices";
         readonly title: "游戏公告";
-        readonly command: "#mc公告";
+        readonly command: "/mc公告";
         readonly eventType: "3";
         readonly english: "NEWS BULLETIN";
     };
     readonly activity: {
         readonly key: "activities";
         readonly title: "活动速递";
-        readonly command: "#mc公告 活动";
+        readonly command: "/mc公告 活动";
         readonly eventType: "1";
         readonly english: "EVENT UPDATES";
     };
     readonly info: {
         readonly key: "infos";
         readonly title: "游戏资讯";
-        readonly command: "#mc公告 资讯";
+        readonly command: "/mc公告 资讯";
         readonly eventType: "2";
         readonly english: "GAME STORIES";
     };

@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-kuro",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "description": "库洛-鸣潮",
   "author": "ningmengchongshui",
   "type": "module",
@@ -14,7 +14,7 @@
       {
         "name": "login",
         "type": "object",
-        "description": "网页登录服务（用于 #mc登录）",
+        "description": "网页登录服务（用于 /mc登录）",
         "config": [
           {
             "name": "publicUrl",
@@ -106,5 +106,5 @@
     "type": "git",
     "url": "https://github.com/xiuxianjs/alemonjs-kuro.git"
   },
-  "gitHead": "1a3cfddf31ec010ff0c14fed5c95eef8be316d43"
+  "gitHead": "362cf7de1be3b66f9755187f4b84b385f0332a05"
 }
