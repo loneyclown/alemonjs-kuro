@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { registerHooks, stripTypeScriptTypes } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { registerHooks } from 'node:module';
+import { extname } from 'node:path';
 import test from 'node:test';
 import { Script } from 'node:vm';
 
@@ -67,28 +66,18 @@ const stubs = {
   signCard: 'export default function Card() {}',
   loginCard: 'export default function Card() {} export const generateQrDataUrl = async () => "";'
 };
-const root = new URL('../', import.meta.url);
+const src = new URL('../src/', import.meta.url);
 registerHooks({
   resolve(specifier, context, next) {
     const stub = specifier.includes('LoginHelpCard') ? stubs.loginCard : specifier.includes('SignCard') ? stubs.signCard : stubs[specifier];
     if (stub) return { url: `data:text/javascript,${encodeURIComponent(stub)}`, shortCircuit: true };
-    if (specifier.startsWith('@src/')) {
-      return { url: new URL(`src/${specifier.slice(5)}.ts`, root).href, shortCircuit: true };
-    }
-    if (specifier.startsWith('.') && context.parentURL?.endsWith('.ts')) {
-      const url = new URL(`${specifier}.ts`, context.parentURL);
-      if (existsSync(url)) return { url: url.href, shortCircuit: true };
+    // 只解析源码别名和省略的扩展名，交给 Node 原生模块加载器导入 TypeScript。
+    if (specifier.startsWith('@src/') || (specifier.startsWith('.') && context.parentURL?.startsWith(src.href))) {
+      const url = specifier.startsWith('@src/') ? new URL(specifier.slice(5), src) : new URL(specifier, context.parentURL);
+      if (!extname(url.pathname)) url.pathname += '.ts';
+      return next(url.href, context);
     }
     return next(specifier, context);
-  },
-  load(url, context, next) {
-    if (url.endsWith('.ts'))
-      return {
-        format: 'module',
-        shortCircuit: true,
-        source: stripTypeScriptTypes(readFileSync(fileURLToPath(url), 'utf8'))
-      };
-    return next(url, context);
   }
 });
 
