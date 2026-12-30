@@ -1,5 +1,5 @@
-import type { AnnItem } from '@src/model/types';
-import { type AnnCategory } from '@src/model/announcements';
+import type { AnnItem } from './../../model/types.js';
+import { type AnnCategory } from './../../model/announcements.js';
 import React from 'react';
 interface AnnCardProps {
     data: {

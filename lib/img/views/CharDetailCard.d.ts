@@ -1,4 +1,4 @@
-import type { AccountBaseInfo, RoleDetailResp } from '@src/model/types';
+import type { AccountBaseInfo, RoleDetailResp } from './../../model/types.js';
 import React from 'react';
 interface CharDetailCardProps {
     data: {

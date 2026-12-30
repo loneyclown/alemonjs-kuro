@@ -1,4 +1,4 @@
-import type { AccountBaseInfo, PhantomBattle } from '@src/model/types';
+import type { AccountBaseInfo, PhantomBattle } from './../../model/types.js';
 import React from 'react';
 interface PokerCardProps {
     data: {

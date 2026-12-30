@@ -1,4 +1,4 @@
-import type { CalabashResp } from '@src/model/types';
+import type { CalabashResp } from './../../model/types.js';
 import React from 'react';
 interface CalabashCardProps {
     data: {

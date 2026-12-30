@@ -1,4 +1,4 @@
-import type { SignInitResp } from '@src/model/types';
+import type { SignInitResp } from './../../model/types.js';
 import React from 'react';
 interface SignCardProps {
     data: {

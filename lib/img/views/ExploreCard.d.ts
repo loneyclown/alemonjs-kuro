@@ -1,4 +1,4 @@
-import type { AccountBaseInfo, ExploreResp } from '@src/model/types';
+import type { AccountBaseInfo, ExploreResp } from './../../model/types.js';
 import React from 'react';
 interface ExploreCardProps {
     data: {

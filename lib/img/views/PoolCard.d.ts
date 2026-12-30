@@ -1,4 +1,4 @@
-import type { PoolRound } from '@src/model/pools';
+import type { PoolRound } from './../../model/pools.js';
 import React from 'react';
 export default function PoolCard({ data }: {
     data: {

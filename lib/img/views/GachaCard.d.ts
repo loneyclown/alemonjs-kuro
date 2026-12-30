@@ -1,4 +1,4 @@
-import type { GachaPoolStatEx } from '@src/model/types';
+import type { GachaPoolStatEx } from './../../model/types.js';
 import React from 'react';
 interface GachaCardProps {
     data: {

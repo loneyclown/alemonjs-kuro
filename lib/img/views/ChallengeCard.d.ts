@@ -1,4 +1,4 @@
-import type { AccountBaseInfo, TowerResp } from '@src/model/types';
+import type { AccountBaseInfo, TowerResp } from './../../model/types.js';
 import React from 'react';
 interface ChallengeCardProps {
     data: {

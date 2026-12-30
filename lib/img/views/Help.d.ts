@@ -1,5 +1,5 @@
 import React from 'react';
-import type { routeRules } from '@src/constants/kuro';
+import type { routeRules } from './../../constants/kuro.js';
 interface HelpCommand {
     rule: keyof typeof routeRules;
     name: string;
@@ -7,6 +7,7 @@ interface HelpCommand {
     icon: string;
     private?: boolean;
     sprite?: string;
+    /** 点击指令时先填入输入框，留给用户补齐参数 */
     input?: string;
 }
 interface HelpCategory {

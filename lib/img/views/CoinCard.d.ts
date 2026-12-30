@@ -1,4 +1,4 @@
-import type { MineInfo } from '@src/model/types';
+import type { MineInfo } from './../../model/types.js';
 import React from 'react';
 interface CoinCardProps {
     data: {

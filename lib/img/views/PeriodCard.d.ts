@@ -1,4 +1,4 @@
-import type { PeriodDetailResp, PeriodItem } from '@src/model/types';
+import type { PeriodDetailResp, PeriodItem } from './../../model/types.js';
 import React from 'react';
 interface PeriodCardProps {
     data: {

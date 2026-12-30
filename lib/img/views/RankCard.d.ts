@@ -1,4 +1,4 @@
-import type { RankEntry } from '@src/model/types';
+import type { RankEntry } from './../../model/types.js';
 import React from 'react';
 interface RankCardProps {
     data: {

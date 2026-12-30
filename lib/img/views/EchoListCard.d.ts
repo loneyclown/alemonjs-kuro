@@ -1,4 +1,4 @@
-import type { EchoRankItem } from '@src/model/types';
+import type { EchoRankItem } from './../../model/types.js';
 import React from 'react';
 interface EchoListCardProps {
     data: {
