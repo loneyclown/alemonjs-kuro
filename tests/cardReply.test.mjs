@@ -172,12 +172,12 @@ test('QQ 素材超额只发一条图文，下一条立即重试组合，不跨�
     const { format, replyId } = request.payload.params;
     return (privateChat ? adapter.C2C_MESSAGE_CREATE : adapter.GROUP_AT_MESSAGE_CREATE)(client, groupEvent, format, { replyId });
   });
-  const caption = '打开登录页\nhttps://login.example.com/kuro/login/test';
+  const caption = '帮助说明';
   async function run(botId) {
     const base = { platform: 'qq-bot', botId, userId: 'u' };
     const event = privateChat ? app.events.privateMessage(base) : app.events.groupMessage({ ...base, groupId: 'g' });
     const result = await app.runHandler(
-      e => (privateChat ? sendCard(e, image, 'login', { caption }) : sendCard(e, image, 'calabash', { paging: { page: 2, pages: 3 } })),
+      e => (privateChat ? sendCard(e, image, 'help', { caption }) : sendCard(e, image, 'calabash', { paging: { page: 2, pages: 3 } })),
       event
     );
     if (result.errors.length) throw result.errors[0];
@@ -186,14 +186,16 @@ test('QQ 素材超额只发一条图文，下一条立即重试组合，不跨�
   assert.equal(uploads, 1);
   assert.equal(bodies.length, 1);
   assert.equal(bodies[0].media.file_info, 'normal-image');
-  assert.equal(bodies[0].content, caption);
+  assert.ok(bodies[0].content.startsWith(caption + '\n'));
+  assert.match(bodies[0].content, /\/mc更多帮助/);
+  assert.match(bodies[0].content, /\/mc登录/);
   assert.equal(bodies[0].msg_type, 7);
   privateChat = false;
   await run('quota-a');
   assert.equal(uploads, 2);
   assert.equal(bodies.length, 2);
   assert.equal(bodies[1].media.file_info, 'normal-image');
-  assert.equal(bodies[1].content, '上一页 /mc数据坞 1\n下一页 /mc数据坞 3');
+  assert.equal(bodies[1].content, '/mc数据坞 1\n/mc数据坞 3\n/mc练度\n/mc探索度\n/mc帮助');
   await run('quota-a');
   privateChat = true;
   await run('quota-a');
@@ -227,4 +229,42 @@ test('发送阶段超时没有明确拒绝，不重发图片或补发按钮', as
   if (result.errors.length) throw result.errors[0];
   assert.equal(attempts, 1);
   assert.equal(result.value[0].message, 'timeout');
+});
+
+test('登录码仅用临时附件，上传时会话被替换则不发送', async t => {
+  const app = createTestApp();
+  t.after(() => app.dispose());
+  const event = app.events.privateMessage({ platform: 'qq-bot', botId: 'login', userId: 'u' });
+  let active = true;
+  let uploads = 0;
+  app.actions.on('media.resource.upload', ({ payload }) => {
+    assert.equal(payload.params.usage, 'message');
+    uploads++;
+    active = false;
+    return [{ code: ResultCode.Ok, data: { ...resource('login'), usage: 'message' } }];
+  });
+  const result = await app.runHandler(e => sendCard(e, image, 'login', { caption: '专属链接', stillValid: () => active }), event);
+  assert.deepEqual(result.errors, []);
+  assert.equal(uploads, 1);
+  assert.deepEqual(result.value, []);
+  assert.ok(!result.actions.some(a => a.name === 'message.send' || a.name === 'media.resource.resolve'));
+});
+
+test('非 QQ 登录卡片明确上传失败仍保留登录说明', async t => {
+  const app = createTestApp();
+  t.after(() => app.dispose());
+  const event = app.events.privateMessage({ platform: 'onebot', botId: 'local', userId: 'u' });
+  const calls = [];
+  app.actions.on('message.send', ({ payload }) => {
+    calls.push(payload.params.format);
+    return calls.length === 1 ? [{ code: ResultCode.Fail, message: '媒体上传失败' }] : [{ code: ResultCode.Ok }];
+  });
+  const result = await app.runHandler(e => sendCard(e, image, 'login', { caption: '登录说明' }), event);
+  assert.deepEqual(result.errors, []);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(
+    calls[1].map(item => item.type),
+    ['Text']
+  );
+  assert.equal(calls[1][0].value, '登录说明');
 });

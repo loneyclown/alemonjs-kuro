@@ -47,7 +47,10 @@ const stubs = {
   alemonjs: `
     export const getConfigValue = () => globalThis.__kuroSecurityTest.config;
     export const EventsEnum = {};
-    export const Media = {};
+    export const useMedia = () => [{ upload: async ({data,usage}) => {
+      if(usage !== 'message') throw Error('unexpected usage');
+      return { code:2000, data:Buffer.from(data,'base64') };
+    }}];
     export const ResultCode = { Ok: 2000, Fail: 4000 };
     export const createEvent = ({ event }) => event;
     export const Format = {

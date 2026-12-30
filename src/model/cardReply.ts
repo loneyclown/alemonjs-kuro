@@ -1,4 +1,4 @@
-import { Format, Media, ResultCode, useMessage, type EventsEnum } from 'alemonjs';
+import { Format, ResultCode, useMedia, type MediaResource, useMessage, type EventsEnum } from 'alemonjs';
 
 const navigation = {
   help: [
@@ -55,12 +55,7 @@ const commands: Partial<Record<Action, string>> = {
 type ReplyEvent = Pick<EventsEnum, 'Platform' | 'name'>;
 type Pagination = { page: number; pages: number };
 
-function withButtons(format: Format, event: ReplyEvent, card: Card, paging?: Pagination) {
-  if (event.Platform !== 'qq-bot') {
-    return format;
-  }
-
-  const group = Format.createButtonGroup();
+function cardActions(event: ReplyEvent, card: Card, paging?: Pagination) {
   const rows: Action[][] = navigation[card].map(row => [...row]);
 
   if (event.name.startsWith('private.')) {
@@ -70,28 +65,58 @@ function withButtons(format: Format, event: ReplyEvent, card: Card, paging?: Pag
       rows[0].unshift('登录');
     }
   }
-  const addButton = (label: string, command: string, primary: boolean) => {
-    group.addButton(label, '/mc' + command, {
-      type: 'command',
-      autoEnter: true,
-      commandTarget: false,
-      style: primary ? 'blue' : 'gray'
-    });
-  };
+  const buttons: [string, string][][] = rows.map(row => row.map(action => [action, commands[action] ?? action]));
 
   if (card === 'calabash' && paging && paging.pages > 1) {
-    group.addRow();
+    const pages: [string, string][] = [];
+
     if (paging.page > 1) {
-      addButton('上一页', '数据坞 ' + (paging.page - 1), true);
+      pages.push(['上一页', '数据坞 ' + (paging.page - 1)]);
     }
     if (paging.page < paging.pages) {
-      addButton('下一页', '数据坞 ' + (paging.page + 1), true);
+      pages.push(['下一页', '数据坞 ' + (paging.page + 1)]);
+    }
+    buttons.unshift(pages);
+  }
+
+  return buttons;
+}
+
+function withButtons(format: Format, event: ReplyEvent, card: Card, paging?: Pagination) {
+  if (event.Platform !== 'qq-bot') {
+    return format;
+  }
+
+  const group = Format.createButtonGroup();
+  const buttons = cardActions(event, card, paging);
+  const layout: [string, string][][] = [];
+
+  for (const row of buttons) {
+    let width = 0;
+
+    for (const item of row) {
+      const size = Array.from(item[0]).length;
+
+      if (!width || width + size > 8 || layout[layout.length - 1].length === 5) {
+        layout.push([]);
+        width = 0;
+      }
+      layout[layout.length - 1].push(item);
+      width += size;
     }
   }
-  for (const [index, row] of rows.entries()) {
+  if (layout.length > 5) {
+    throw new RangeError('操作过多，请分页');
+  }
+  for (const [index, row] of layout.entries()) {
     group.addRow();
-    for (const action of row) {
-      addButton(action, commands[action] ?? action, index === 0);
+    for (const [label, command] of row) {
+      group.addButton(label, '/mc' + command, {
+        type: 'command',
+        autoEnter: true,
+        commandTarget: false,
+        style: index === 0 ? 'blue' : 'gray'
+      });
     }
   }
 
@@ -114,7 +139,7 @@ export function sendText(event: EventsEnum, text: string, card: Card) {
 
 type CardOptions = { caption?: string; paging?: Pagination; stillValid?: () => boolean };
 
-function imageBody(image: Buffer, caption?: string) {
+function imageBody(image: Buffer | MediaResource, caption?: string) {
   const format = Format.create();
 
   format.addImage(image);
@@ -125,7 +150,7 @@ function imageBody(image: Buffer, caption?: string) {
   return format;
 }
 
-export function createCard(event: ReplyEvent, image: Buffer, card: Card, options: CardOptions = {}) {
+export function createCard(event: ReplyEvent, image: Buffer | MediaResource, card: Card, options: CardOptions = {}) {
   return withButtons(imageBody(image, options.caption), event, card, options.paging);
 }
 
@@ -133,7 +158,7 @@ export async function sendCard(event: EventsEnum, image: Buffer, card: Card, opt
   const [message] = useMessage(event);
   const replyId = event.MessageId;
 
-  if (event.Platform !== 'qq-bot') {
+  if (event.Platform !== 'qq-bot' && card !== 'login') {
     return message.send({ format: createCard(event, image, card, options), replyId });
   }
 
@@ -143,64 +168,69 @@ export async function sendCard(event: EventsEnum, image: Buffer, card: Card, opt
     const result = results?.length === 1 ? results[0] : undefined;
     const media = result?.media;
 
-    if (result?.code !== ResultCode.Fail || !media) {
+    if (!result || result.code === ResultCode.Ok) {
+      return;
+    }
+    if (result.message === '媒体上传失败') {
+      return 'upload';
+    }
+    if (!media) {
       return;
     }
     if (media.stage === 'prepare') {
       // 旧宿主可能只保留 QQ 原始错误码。
       const raw = media.failure as { data?: { code?: number; err_code?: number } } | undefined;
 
-      return raw?.data?.code === 40035007 || raw?.data?.err_code === 40035007 ? 'MEDIA_QUOTA_EXCEEDED' : media.reason;
+      return raw?.data?.code === 40035007 || raw?.data?.err_code === 40035007 ? 'MEDIA_QUOTA_EXCEEDED' : (media.reason ?? 'prepare');
     }
     if ('rejectedBeforeDelivery' in media && media.rejectedBeforeDelivery === true) {
-      return media.reason;
+      return media.reason ?? 'rejected';
     }
   };
 
-  let results = await send(createCard(event, image, card, options));
-  let reason = failure(results);
-
-  if (reason === 'MESSAGE_COMBINATION_UNSUPPORTED') {
-    if (options.stillValid && !options.stillValid()) {
-      return [];
-    }
-    const md = Format.createMarkdown();
-
-    md.addImage(Media.image({ data: image.toString('base64') }));
-    if (options.caption) {
-      md.addNewline().addText(options.caption);
-    }
-    const format = Format.create();
-
-    format.addMarkdown(md);
-    results = await send(withButtons(format, event, card, options.paging));
-    reason = failure(results);
-  }
-
-  if (
-    reason !== 'MEDIA_QUOTA_EXCEEDED' &&
-    reason !== 'MESSAGE_COMBINATION_UNSUPPORTED' &&
-    reason !== 'MEDIA_TOO_LARGE' &&
-    reason !== 'MEDIA_USAGE_UNSUPPORTED'
-  ) {
-    return results;
-  }
   if (options.stillValid && !options.stillValid()) {
     return [];
   }
+  let picture: Buffer | MediaResource = image;
 
-  // 两种组合都不可用时，将翻页指令和说明随原图一起发送。
-  const paging = options.paging;
-  const lines = [options.caption];
+  if (event.Platform === 'qq-bot' && card === 'login') {
+    // 登录码仅上传为当前会话的临时附件。
+    const [media] = useMedia(event);
+    const uploaded = await media.upload({ type: 'image', usage: 'message', data: image.toString('base64') }).catch(() => null);
 
-  if (card === 'calabash' && paging && paging.pages > 1) {
-    if (paging.page > 1) {
-      lines.push('上一页 /mc数据坞 ' + (paging.page - 1));
+    if (options.stillValid && !options.stillValid()) {
+      return [];
     }
-    if (paging.page < paging.pages) {
-      lines.push('下一页 /mc数据坞 ' + (paging.page + 1));
+    if (uploaded?.code !== ResultCode.Ok || !uploaded.data) {
+      return send(createText(event, options.caption ?? '二维码上传失败，请重新登录。', card));
     }
+    picture = uploaded.data;
+  }
+  let results = await send(createCard(event, picture, card, options));
+  const reason = failure(results);
+
+  if (!reason || (options.stillValid && !options.stillValid())) {
+    return results;
   }
 
-  return send(imageBody(image, lines.filter(Boolean).join('\n')));
+  // 组合受限时，保留原图和本页实际可用的指令。
+  if (
+    event.Platform === 'qq-bot' &&
+    ['MEDIA_QUOTA_EXCEEDED', 'MESSAGE_COMBINATION_UNSUPPORTED', 'MEDIA_USAGE_UNSUPPORTED', 'MEDIA_TOO_LARGE'].includes(reason)
+  ) {
+    const commands = cardActions(event, card, options.paging)
+      .flat()
+      .map(([, cmd]) => '/mc' + cmd);
+
+    results = await send(imageBody(picture, [options.caption, ...commands].filter(Boolean).join('\n')));
+    if (!failure(results) || (options.stillValid && !options.stillValid())) {
+      return results;
+    }
+  }
+  const text = options.caption ?? '图片加载失败，请稍后重试。';
+  const format = Format.create();
+
+  format.addText(text);
+
+  return send(withButtons(format, event, card, options.paging));
 }

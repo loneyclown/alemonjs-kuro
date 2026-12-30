@@ -41,15 +41,9 @@ export default async (e: EventsEnum) => {
       return;
     }
     if (Buffer.isBuffer(image) && image.length) {
-      const results = await sendCard(event, image, 'login', { caption, stillValid: () => isLoginSessionActive(userId, loginUrl) });
-      const result = results?.length === 1 ? results[0] : undefined;
-      const media = result?.media;
-      const rejected = media && 'rejectedBeforeDelivery' in media && media.rejectedBeforeDelivery === true;
+      await sendCard(event, image, 'login', { caption, stillValid: () => isLoginSessionActive(userId, loginUrl) });
 
-      // 仅在明确未投递时回退，避免超时后重复发送登录链接。
-      if (media?.stage !== 'prepare' && !rejected && result?.message !== '媒体上传失败') {
-        return;
-      }
+      return;
     }
     if (isLoginSessionActive(userId, loginUrl)) {
       await sendText(event, caption, 'login');

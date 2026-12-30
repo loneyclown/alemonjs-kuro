@@ -8,7 +8,10 @@ const formatUrl = new URL('../node_modules/alemonjs/lib/application/format/messa
 const stubs = {
   alemonjs: `
     export { Format } from ${JSON.stringify(formatUrl)};
-    export const Media = {};
+    export const useMedia = () => [{ upload: async ({data,usage}) => {
+      if(usage !== 'message') throw Error('unexpected usage');
+      return { code:2000, data:Buffer.from(data,'base64') };
+    }}];
     export const ResultCode = { Ok: 2000 };
     export const createEvent = ({ event }) => event;
     export const getConfigValue = () => globalThis.__markdownTest.config;
