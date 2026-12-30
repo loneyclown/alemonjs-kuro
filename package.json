@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-kuro",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "description": "mhy-mod",
   "author": "ningmengchongshui",
   "type": "module",
@@ -106,5 +106,5 @@
     "type": "git",
     "url": "https://github.com/xiuxianjs/alemonjs-kuro.git"
   },
-  "gitHead": "70326f51cdbe01440c93e58359748ab57ffad255"
+  "gitHead": "c4fba943100a1dea1174a8d02aa101e18b9d2b87"
 }
