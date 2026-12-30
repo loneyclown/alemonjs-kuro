@@ -75,7 +75,7 @@
     "precommit": "lint-staged"
   },
   "dependencies": {
-    "@alemonjs/db": "^0.0.21",
+    "@alemonjs/db": "^0.0.24",
     "@types/qrcode": "^1.5.6",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.20",
@@ -91,9 +91,9 @@
     "@alemonjs/bubble": "^2.1.16",
     "@alemonjs/discord": "^2.1.28",
     "@alemonjs/onebot": "^2.1.24",
-    "@alemonjs/qq-bot": "^2.1.58",
+    "@alemonjs/qq-bot": "^2.1.63",
     "@eslint/js": "^9.18.0",
-    "alemonjs": "^2.1.145",
+    "alemonjs": "^2.1.148",
     "cssnano": "^7.0.6",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.1.8",

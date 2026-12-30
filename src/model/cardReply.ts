@@ -163,7 +163,7 @@ export async function sendCard(event: EventsEnum, image: Buffer, card: Card, opt
   }
 
   // 仅在确认未投递时由插件尝试下一种格式。
-  const send = (format: Format) => message.send({ format, replyId });
+  const send = (format: Format, strategy?: 'strict') => message.send({ format, replyId, strategy });
   const failure = (results: Awaited<ReturnType<typeof send>>) => {
     const result = results?.length === 1 ? results[0] : undefined;
     const media = result?.media;
@@ -206,8 +206,24 @@ export async function sendCard(event: EventsEnum, image: Buffer, card: Card, opt
     }
     picture = uploaded.data;
   }
-  let results = await send(createCard(event, picture, card, options));
-  const reason = failure(results);
+  // QQ 自动策略在素材超额时会拆发按钮。按原生图文、Markdown、图文指令的顺序逐次尝试单条消息。
+  const native = createCard(event, picture, card, options);
+  let results = await send(native, event.Platform === 'qq-bot' ? 'strict' : undefined);
+  let reason = failure(results);
+
+  if (event.Platform === 'qq-bot' && card !== 'login' && reason === 'MESSAGE_COMBINATION_UNSUPPORTED') {
+    if (options.stillValid && !options.stillValid()) {
+      return results;
+    }
+    const part = native.value.find(item => item.type === 'Image');
+    const markdown = Format.createMarkdown().addImage({ kind: 'media-source', type: 'image', source: { data: image.toString('base64') } }, part?.options);
+
+    if (options.caption) {
+      markdown.addNewline().addText(options.caption);
+    }
+    results = await send(withButtons(Format.create().addMarkdown(markdown), event, card, options.paging), 'strict');
+    reason = failure(results);
+  }
 
   if (!reason || (options.stillValid && !options.stillValid())) {
     return results;
