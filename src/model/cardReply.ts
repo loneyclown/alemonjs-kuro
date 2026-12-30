@@ -137,8 +137,8 @@ export async function sendCard(event: EventsEnum, image: Buffer, card: Card, opt
     return message.send({ format: createCard(event, image, card, options), replyId });
   }
 
-  // 禁止框架在素材不足时自动分两条投递。只有确认未投递，才尝试下一种格式。
-  const send = (format: Format) => message.send({ format, replyId, strategy: 'strict' });
+  // 仅在确认未投递时由插件尝试下一种格式。
+  const send = (format: Format) => message.send({ format, replyId });
   const failure = (results: Awaited<ReturnType<typeof send>>) => {
     const result = results?.length === 1 ? results[0] : undefined;
     const media = result?.media;
