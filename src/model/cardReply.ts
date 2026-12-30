@@ -15,7 +15,6 @@ const navigation = {
   credentials: [['我的账号', '更多帮助']],
   refresh: [['练度', '体力', '帮助']],
   signed: [['签到日历', '库洛币', '帮助']],
-  processing: [['帮助']],
   stamina: [
     ['练度', '探索度', '星声'],
     ['签到日历', '库洛币', '帮助']

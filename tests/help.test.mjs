@@ -8,6 +8,14 @@ import router from '../lib/response/router.js';
 import CharlistCard from '../lib/img/views/CharlistCard.js';
 import RoleInfoCard from '../lib/img/views/RoleInfoCard.js';
 
+test('help routes load the reply handler directly without a processing notice', async () => {
+  const { default: help } = await import('../lib/response/help.js');
+  for (const command of ['/鸣潮帮助', '/鸣潮更多帮助', '#mc帮助']) {
+    const route = router.current[0].children.find(item => item.regular.test(command));
+    assert.equal(await route.handler(), help, command);
+  }
+});
+
 test('every published help command reaches its advertised active route', () => {
   const routes = router.current[0].children;
   const html = renderToStaticMarkup(React.createElement(Help)) + renderToStaticMarkup(React.createElement(Help, { more: true }));

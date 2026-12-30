@@ -1,6 +1,5 @@
 import { routeRules } from '@src/constants/kuro';
 import { defineRouter, lazy } from 'alemonjs';
-import { processingLazy } from '@src/model/processing';
 
 export default defineRouter([
   {
@@ -9,39 +8,39 @@ export default defineRouter([
     children: [
       {
         regular: routeRules.help,
-        handler: processingLazy(() => import('@src/response/help'))
+        handler: lazy(() => import('@src/response/help'))
       },
       {
         regular: routeRules.login,
-        handler: processingLazy(() => import('@src/response/login'), '正在准备登录，请稍候…')
+        handler: lazy(() => import('@src/response/login'))
       },
       {
         regular: routeRules.token,
-        handler: processingLazy(() => import('@src/response/token'))
+        handler: lazy(() => import('@src/response/token'))
       },
       {
         regular: routeRules.bind,
-        handler: processingLazy(() => import('@src/response/user'))
+        handler: lazy(() => import('@src/response/user'))
       },
       {
         regular: routeRules.stamina,
-        handler: processingLazy(() => import('@src/response/stamina'))
+        handler: lazy(() => import('@src/response/stamina'))
       },
       {
         regular: routeRules.chardetail,
-        handler: processingLazy(() => import('@src/response/chardetail'))
+        handler: lazy(() => import('@src/response/chardetail'))
       },
       {
         regular: routeRules.explore,
-        handler: processingLazy(() => import('@src/response/explore'))
+        handler: lazy(() => import('@src/response/explore'))
       },
       {
         regular: routeRules.sign,
-        handler: processingLazy(() => import('@src/response/sign'))
+        handler: lazy(() => import('@src/response/sign'))
       },
       {
         regular: routeRules.tower,
-        handler: processingLazy(() => import('@src/response/tower'))
+        handler: lazy(() => import('@src/response/tower'))
       },
       // 暂停：全息战略尚未完成独立数据结构适配。
       // {
@@ -55,19 +54,19 @@ export default defineRouter([
       // },
       {
         regular: routeRules.matrix,
-        handler: processingLazy(() => import('@src/response/matrix'))
+        handler: lazy(() => import('@src/response/matrix'))
       },
       {
         regular: routeRules.charlist,
-        handler: processingLazy(() => import('@src/response/charlist'))
+        handler: lazy(() => import('@src/response/charlist'))
       },
       {
         regular: routeRules.coin,
-        handler: processingLazy(() => import('@src/response/coin'))
+        handler: lazy(() => import('@src/response/coin'))
       },
       {
         regular: routeRules.announce,
-        handler: processingLazy(() => import('@src/response/announce'))
+        handler: lazy(() => import('@src/response/announce'))
       },
       // 暂停：兑换码仅靠网页正则猜测，不能保证有效。
       // {
@@ -86,11 +85,11 @@ export default defineRouter([
       // },
       {
         regular: routeRules.calabash,
-        handler: processingLazy(() => import('@src/response/calabash'))
+        handler: lazy(() => import('@src/response/calabash'))
       },
       {
         regular: routeRules.period,
-        handler: processingLazy(() => import('@src/response/period'))
+        handler: lazy(() => import('@src/response/period'))
       },
       // 暂停：活动周期由固定日期推算，尚未对齐实时数据。
       // {
@@ -99,11 +98,11 @@ export default defineRouter([
       // },
       {
         regular: routeRules.pool,
-        handler: processingLazy(() => import('@src/response/pool'))
+        handler: lazy(() => import('@src/response/pool'))
       },
       {
         regular: routeRules.refresh,
-        handler: processingLazy(() => import('@src/response/refresh'))
+        handler: lazy(() => import('@src/response/refresh'))
       }
       // 暂停：培养目标和技能起点写死，尚未支持实际养成参数。
       // {

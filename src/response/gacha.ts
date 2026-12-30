@@ -142,10 +142,6 @@ export default async (e: EventsEnum) => {
     return;
   }
 
-  md.addText('正在查询抽卡记录，请稍候...');
-  format.addMarkdown(md);
-  void message.send({ format });
-
   const items = await fetchAllGacha(uid);
 
   if (items.length === 0) {

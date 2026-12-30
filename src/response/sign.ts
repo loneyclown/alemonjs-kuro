@@ -80,8 +80,7 @@ export default async (e: EventsEnum) => {
     const send = (text: string) => sendText(event, `${text}`, 'signed');
 
     if (signing.has(uid)) {
-      await send('签到处理中，请稍候。');
-
+      // 重复请求静默忽略，由首次请求发送签到结果。
       return;
     }
     signing.add(uid);

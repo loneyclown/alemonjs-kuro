@@ -93,7 +93,7 @@ const groupEvent = { Platform: 'qq-bot', name: 'message.create', UserId: 'alice'
 test('QQ 文本与快捷按钮同条，群聊不暴露登录入口', async () => {
   for (const name of ['private.message.create', 'message.create']) {
     const event = { ...groupEvent, name };
-    for (const card of ['credentials', 'account', 'profile', 'signed', 'refresh', 'processing', 'announce', 'login']) {
+    for (const card of ['credentials', 'account', 'profile', 'signed', 'refresh', 'announce', 'login']) {
       const text = '结果通知\n第二行';
       const { body, actions } = await submit(event, createText(event, text, card));
       assert.equal(body.content ?? body.markdown?.content, text);
