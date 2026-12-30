@@ -1,4 +1,4 @@
-import { Format, type EventsEnum } from 'alemonjs';
+import { Format, type MediaResource, type EventsEnum } from 'alemonjs';
 declare const navigation: {
     readonly help: readonly [readonly ["体力", "练度", "探索度"], readonly ["公告", "卡池", "更多帮助"]];
     readonly more: readonly [readonly ["深塔", "矩阵", "数据坞"], readonly ["签到日历", "库洛币", "帮助"]];
@@ -34,6 +34,6 @@ type CardOptions = {
     paging?: Pagination;
     stillValid?: () => boolean;
 };
-export declare function createCard(event: ReplyEvent, image: Buffer, card: Card, options?: CardOptions): Format;
+export declare function createCard(event: ReplyEvent, image: Buffer | MediaResource, card: Card, options?: CardOptions): Format;
 export declare function sendCard(event: EventsEnum, image: Buffer, card: Card, options?: CardOptions): Promise<import("alemonjs").MediaSendResult[]>;
 export {};

@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-kuro",
-  "version": "0.0.24",
+  "version": "0.0.25",
   "description": "库洛-鸣潮",
   "author": "ningmengchongshui",
   "type": "module",
@@ -106,5 +106,5 @@
     "type": "git",
     "url": "https://github.com/xiuxianjs/alemonjs-kuro.git"
   },
-  "gitHead": "362cf7de1be3b66f9755187f4b84b385f0332a05"
+  "gitHead": "cd1561b9964e760506c7be7a1eb4fdd69a17ee07"
 }
