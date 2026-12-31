@@ -27,3 +27,8 @@ CLAUDE.md
 .omc
 
 # .github/skills
+
+# Local development
+.DS_Store
+.cache/
+coverage/
