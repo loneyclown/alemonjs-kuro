@@ -5,6 +5,11 @@
   "author": "ningmengchongshui",
   "type": "module",
   "main": "./lib/index.js",
+  "files": [
+    "lib",
+    ".puppeteerrc.cjs",
+    "README.md"
+  ],
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
@@ -23,6 +28,7 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "precommit": "lint-staged",
+    "release": "npx --yes --package=alemonjs@2.1.152 alemonc publish",
     "test:security": "node --test tests/security.test.mjs",
     "test:help": "npm run build && node --test tests/help.test.mjs tests/markdown.test.mjs",
     "test:panel": "npm run build && node --test tests/panel.test.mjs",
@@ -42,7 +48,7 @@
     "@alemonjs/onebot": "^2.1.24",
     "@alemonjs/qq-bot": "^2.1.64",
     "@eslint/js": "^9.18.0",
-    "alemonjs": "^2.1.150",
+    "alemonjs": "2.1.152",
     "cssnano": "^7.0.6",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.1.8",
@@ -70,6 +76,16 @@
     "*.{json,md,yml,yaml,css,scss,html}": [
       "prettier --write"
     ]
+  },
+  "alemonjs": {
+    "publish": {
+      "stripScripts": true,
+      "requiredFiles": [
+        "lib/index.js",
+        ".puppeteerrc.cjs",
+        "README.md"
+      ]
+    }
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org",

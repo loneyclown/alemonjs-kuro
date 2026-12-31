@@ -1246,10 +1246,10 @@ ajv@^6.14.0:
     json-schema-traverse "^0.4.1"
     uri-js "^4.2.2"
 
-alemonjs@^2.1.150:
-  version "2.1.150"
-  resolved "https://registry.npmjs.org/alemonjs/-/alemonjs-2.1.150.tgz#0ac47d9a3480f977e65994a182de77acc18cfda5"
-  integrity sha512-TkLBqR6PBUMrVKa6y6be5gWqBLczBs9uFhPRdwJAG9Zz8O4N1mGuI0SEzqrTJOutJVIQduOu9VGzdt4uqg5gdQ==
+alemonjs@2.1.152:
+  version "2.1.152"
+  resolved "https://registry.npmjs.org/alemonjs/-/alemonjs-2.1.152.tgz#8aa21eb93aa6947f119e731d0c60b8c358dde8ed"
+  integrity sha512-Z0rkMVKfpE0uCXJ3BHQQ/rhpeJCqWbz7+yi/5Z0OKGcpH+WJa89iq1TiSHq3o5ATSVNH56Ci5ETdcrH+9FYRXA==
   dependencies:
     "@koa/cors" "^5.0.0"
     "@napi-rs/canvas" "0.1.80"
