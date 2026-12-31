@@ -10,7 +10,7 @@ import RoleInfoCard from '../lib/img/views/RoleInfoCard.js';
 
 test('help routes load the reply handler directly without a processing notice', async () => {
   const { default: help } = await import('../lib/response/help.js');
-  for (const command of ['/鸣潮帮助', '/鸣潮更多帮助', '/mc帮助', '#mc帮助']) {
+  for (const command of ['/鸣潮帮助', '/鸣潮更多帮助', '/mc帮助']) {
     const route = router.current[0].children.find(item => item.regular.test(command));
     assert.equal(await route.handler(), help, command);
   }
@@ -24,7 +24,7 @@ test('every published help command reaches its advertised active route', () => {
   for (const item of commands) {
     assert.ok(item.command.startsWith('/mc'), item.command);
     if (item.input) assert.ok(item.input.startsWith('/mc'), item.input);
-    for (const prefix of ['/mc', '/鸣潮', '#mc']) {
+    for (const prefix of ['/mc', '/鸣潮']) {
       const command = prefix + item.command.slice('/mc'.length);
       const selected = routes.find(route => route.regular.test(command));
       assert.equal(selected?.regular, routeRules[item.rule], command);
@@ -68,7 +68,7 @@ test('compact main help and sign routes match the tested feature scope', () => {
     assert.ok(!routes.some(route => route.regular.test(command)), `disabled command is still reachable: ${command}`);
     assert.ok(!all.includes(command));
   }
-  for (const command of ['/mc签到', '/mcqd', '!鸣潮签到', '/mc签到日历', '/mc签到记录', '/mcqdjl']) {
+  for (const command of ['/mc签到', '/mcqd', '/鸣潮签到', '/mc签到日历', '/mc签到记录', '/mcqdjl']) {
     assert.ok(routeRules.sign.test(command));
   }
   assert.ok(routeRules.help.test('/mc更多帮助'));
@@ -76,7 +76,7 @@ test('compact main help and sign routes match the tested feature scope', () => {
 
 test('collection aliases share one route and card, preserving named character queries', () => {
   const routes = router.current[0].children;
-  for (const command of ['/mc练度', '/mc卡片', '/mc查询', '/mckp', '/鸣潮练度统计', '!库洛ld']) {
+  for (const command of ['/mc练度', '/mc卡片', '/mc查询', '/mckp', '/鸣潮练度统计', '/库洛ld']) {
     const matches = routes.filter(route => route.regular.test(command));
     assert.equal(matches.length, 1, command);
     assert.equal(matches[0].regular, routeRules.charlist);
@@ -96,4 +96,10 @@ test('collection aliases share one route and card, preserving named character qu
   assert.equal(roles[0].roleId, 1, 'rendering must not reorder input');
   const empty = renderToStaticMarkup(React.createElement(CharlistCard, { data: { ...data, roles: [] } }));
   assert.ok(empty.includes('暂未获取到共鸣者数据'));
+});
+
+test('只接受半角斜杠开头的鸣潮帮助指令', () => {
+  const matches = text => router.current[0].children.some(route => route.regular?.test(text));
+  assert.ok(matches('/鸣潮帮助'));
+  for (const prefix of ['#', '＃', '!', '！', '／', '+', '*', '¥', '￥', '']) assert.equal(matches(prefix + '鸣潮帮助'), false, prefix);
 });

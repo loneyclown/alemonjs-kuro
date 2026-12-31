@@ -37,7 +37,7 @@ function parseWikiQuery(text: string): { charName: string; queryType: string } {
   }
 
   // 去除前缀命令符和模块前缀
-  charName = charName.replace(/^[!！/#＃](?:库洛|kuro|mc|鸣潮)/, '').trim();
+  charName = charName.replace(/^[/](?:库洛|kuro|mc|鸣潮)/, '').trim();
 
   return { charName, queryType };
 }

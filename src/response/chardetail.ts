@@ -14,7 +14,7 @@ export default async (e: EventsEnum) => {
   const userId = event.UserKey;
 
   // 提取角色名
-  const charName = e.MessageText.replace(/^(?:!|！|\/|#|＃)(?:库洛|kuro|mc|鸣潮)(?:查询|卡片|kp|面板|面版|mb)\s*/, '').trim();
+  const charName = e.MessageText.replace(/^\/(?:库洛|kuro|mc|鸣潮)(?:查询|卡片|kp|面板|面版|mb)\s*/, '').trim();
 
   if (!charName) {
     await sendText(event, '请输入角色名，如: /mc面板 今汐', 'chardetail');

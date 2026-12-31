@@ -66,7 +66,7 @@ test('unknown, locked and malformed tower data never becomes fake completion or 
 });
 
 test('all tower aliases accept optional region names without swallowing other commands', () => {
-  for (const prefix of ['/mc', '/鸣潮', '#mc', '!kuro']) {
+  for (const prefix of ['/mc', '/鸣潮', '/kuro']) {
     for (const alias of ['深塔', '逆境深塔', 'st']) {
       assert.equal(routeRules.tower.exec(prefix + alias)?.[2], undefined);
       for (const zone of ['超载', '实验', '稳定', '深境']) {

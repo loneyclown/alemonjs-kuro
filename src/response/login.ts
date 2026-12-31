@@ -18,7 +18,7 @@ export default async (e: EventsEnum) => {
   }
 
   const userId = event.UserKey;
-  const text = event.MessageText.replace(/^[!！/#＃](?:库洛|kuro|mc|鸣潮)(?:登录|登陆|登入|login|dl)\s*/, '').trim();
+  const text = event.MessageText.replace(/^[/](?:库洛|kuro|mc|鸣潮)(?:登录|登陆|登入|login|dl)\s*/, '').trim();
 
   if (!text) {
     let loginUrl: string;

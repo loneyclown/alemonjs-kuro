@@ -18,7 +18,7 @@ export default async (e: EventsEnum) => {
 
   // 添加 token
   if (/添加/i.test(text)) {
-    const tokenText = text.replace(/^(?:!|！|\/|#|＃)(?:库洛|kuro|mc|鸣潮)(?:添加)(?:token|Token|TOKEN|ck|CK)\s*/i, '').trim();
+    const tokenText = text.replace(/^\/(?:库洛|kuro|mc|鸣潮)(?:添加)(?:token|Token|TOKEN|ck|CK)\s*/i, '').trim();
 
     if (!tokenText) {
       await sendText(event, '请输入Token\n格式: /mc添加token <token> 或 /mc添加token <token>,<did>', 'credentials');
