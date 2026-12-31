@@ -3,7 +3,7 @@ import { apiWikiHome } from '@src/model/api';
 import type { WikiActivityContent, WikiGachaTab } from '@src/model/types';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
 import dayjs from 'dayjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 /** 计算逆境深塔/冥歌海墟周期 */
 function getCycleNode(name: string, startBase: dayjs.Dayjs) {

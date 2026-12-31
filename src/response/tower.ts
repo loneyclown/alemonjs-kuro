@@ -4,7 +4,7 @@ import { routeRules } from '@src/constants/kuro';
 import { apiBaseInfo, apiMineV2, apiTowerDetail, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

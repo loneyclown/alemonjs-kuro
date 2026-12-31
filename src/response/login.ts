@@ -3,7 +3,7 @@ import { createEvent, EventsEnum } from 'alemonjs';
 import LoginHelpCard, { generateQrDataUrl } from '@src/img/views/LoginHelpCard';
 import { LoginError, loginWithCode } from '@src/model/login';
 import { createLoginSession, isLoginSessionActive, revokeLoginSessions } from '@src/model/login-server';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

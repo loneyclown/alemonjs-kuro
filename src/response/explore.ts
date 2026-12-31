@@ -3,7 +3,7 @@ import ExploreCard from '@src/img/views/ExploreCard';
 import { apiBaseInfo, apiExploreData, apiMineV2, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

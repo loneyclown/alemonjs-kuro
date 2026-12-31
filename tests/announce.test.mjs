@@ -64,9 +64,9 @@ const state = { calls: [], fail: false, list: data.notices };
 globalThis.__announceTest = state;
 registerHooks({
   resolve(specifier, context, next) {
-    if (context.parentURL?.endsWith('/response/announce.js') && ['../model/api.js', 'jsxp'].includes(specifier)) {
+    if (context.parentURL?.endsWith('/response/announce.js') && ['../model/api.js', '../model/renderCard.js'].includes(specifier)) {
       const source =
-        specifier === 'jsxp'
+        specifier === '../model/renderCard.js'
           ? 'export const renderComponentIsHtmlToBuffer=async()=>Buffer.from("preview");'
           : `export const apiAnnList=async(type,size)=>{const s=globalThis.__announceTest;s.calls.push([type,size]);return s.fail?{success:false,data:null}:{success:true,data:{list:s.list}};};`;
       return { url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true };

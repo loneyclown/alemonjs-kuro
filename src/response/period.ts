@@ -5,7 +5,7 @@ import { apiPeriodDetail, apiPeriodList, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
 import { selectMonth } from '@src/model/period';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

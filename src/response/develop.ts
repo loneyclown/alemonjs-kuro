@@ -3,7 +3,7 @@ import { apiBatchRoleCost, apiCalcRefresh, apiOwnedRoleInfo, getCookie } from '@
 import { getActiveUid } from '@src/model/db';
 import type { CultivateCostItem } from '@src/model/types';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 /** 技能类型顺序 */
 const SKILL_ORDER = ['常态攻击', '共鸣技能', '共鸣解放', '变奏技能', '共鸣回路'];

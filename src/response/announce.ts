@@ -4,7 +4,7 @@ import { routeRules } from '@src/constants/kuro';
 import { apiAnnList } from '@src/model/api';
 import { ANN_CATEGORIES, annPostUrl, getAnnList, parseAnnQuery, rememberAnnList, sortedAnnouncements } from '@src/model/announcements';
 import { conversationIdentity, createEvent, type EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

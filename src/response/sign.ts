@@ -5,7 +5,7 @@ import { apiMineV2, apiSignIn, apiSignInit, getCookie } from '@src/model/api';
 import type { SignInitResp } from '@src/model/types';
 import { getActiveUid } from '@src/model/db';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 // 同一进程内避免同一角色因并发指令重复提交。
 const signing = new Set<string>();

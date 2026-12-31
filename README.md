@@ -42,7 +42,7 @@ apps:
 
 ## 独立启动与本地开发
 
-本机已在 Node.js **22.22.3**、Yarn **1.22.22**、AlemonJS **2.1.148**、QQ 适配器 **2.1.63** 下通过构建和本地回归测试。图片渲染需要可用的 Chrome / Chromium / Edge。
+本机已在 Node.js **22.22.3**、Yarn **1.22.22**、AlemonJS **2.1.148**、QQ 适配器 **2.1.63** 下通过构建和本地回归测试。图片默认由 Shotium 渲染为 WebP，Chrome / Chromium / Edge 可作备用浏览器。
 
 插件通过 `@alemonjs/db` 的 `getIoRedis()` 复用宿主的 `db.redis` 配置。绑定列表、当前 UID 和登录凭据写入 Redis 时设置 90 天过期时间，凭据按聊天用户和游戏 UID 隔离。这个期限只控制 Redis 数据保留时间，库街区凭据可能提前失效。无需额外配置 SQL 数据库或对象存储。
 

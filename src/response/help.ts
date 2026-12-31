@@ -2,7 +2,7 @@ import { sendCard, sendText } from '@src/model/cardReply';
 import kuroHelp, { HELP_DATA, MORE_HELP_DATA, MORE_HELP_NOTES } from '@src/img/views/Help';
 import { trySendCommandMarkdown } from '@src/model/markdown';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

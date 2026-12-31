@@ -3,7 +3,7 @@ import PoolCard from '@src/img/views/PoolCard';
 import { apiWikiHome } from '@src/model/api';
 import { readPoolRounds } from '@src/model/pools';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

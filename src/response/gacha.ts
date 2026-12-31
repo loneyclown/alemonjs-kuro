@@ -5,7 +5,7 @@ import type { GachaLogItem, GachaPoolStatEx } from '@src/model/types';
 import { GACHA_POOL_TYPE, LUCK_THRESHOLDS, NORMAL_ROLE_LIST } from '@src/model/types';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
 import dayjs from 'dayjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 /** 查询所有卡池的抽卡记录 */
 async function fetchAllGacha(uid: string): Promise<GachaLogItem[]> {

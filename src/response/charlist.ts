@@ -3,7 +3,7 @@ import CharlistCard from '@src/img/views/CharlistCard';
 import { apiBaseInfo, apiMineV2, apiRoleData, getCookie } from '@src/model/api';
 import { getActiveUid } from '@src/model/db';
 import { createEvent, EventsEnum } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 export default async (e: EventsEnum) => {
   const event = createEvent({

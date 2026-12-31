@@ -3,7 +3,7 @@ import { apiRoleData, getCookie } from '@src/model/api';
 import { findMatchingRoles } from '@src/model/roles';
 import { getActiveUid } from '@src/model/db';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 /** 从消息文本中提取角色名和查询类型 */
 function parseWikiQuery(text: string): { charName: string; queryType: string } {

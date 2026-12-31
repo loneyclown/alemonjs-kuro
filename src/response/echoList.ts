@@ -3,7 +3,7 @@ import { apiBaseInfo, apiRoleData, apiRoleDetail, getCookie } from '@src/model/a
 import { getActiveUid } from '@src/model/db';
 import type { EchoRankItem } from '@src/model/types';
 import { createEvent, EventsEnum, Format, useMessage } from 'alemonjs';
-import { renderComponentIsHtmlToBuffer } from 'jsxp';
+import { renderComponentIsHtmlToBuffer } from '@src/model/renderCard';
 
 const ECHOES_PER_PAGE = 20;
 
