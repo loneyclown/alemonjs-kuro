@@ -42,7 +42,9 @@ apps:
 
 ## 独立启动与本地开发
 
-本机已在 Node.js **26.13.1**、Yarn **1.22.22**、AlemonJS **2.1.124** 下验证安装、构建和回归测试。图片渲染需要可用的 Chrome / Chromium / Edge，账号绑定和登录凭据需要 Redis。
+本机已在 Node.js **22.22.3**、Yarn **1.22.22**、AlemonJS **2.1.148**、QQ 适配器 **2.1.63** 下通过构建和本地回归测试。图片默认由 Shotium 渲染为 WebP，Chrome / Chromium / Edge 可作备用浏览器。
+
+插件通过 `@alemonjs/db` 的 `getIoRedis()` 复用宿主的 `db.redis` 配置。绑定列表、当前 UID 和登录凭据写入 Redis 时设置 90 天过期时间，凭据按聊天用户和游戏 UID 隔离。这个期限只控制 Redis 数据保留时间，库街区凭据可能提前失效。无需额外配置 SQL 数据库或对象存储。
 
 ```sh
 git clone --branch main https://github.com/loneyclown/alemonjs-kuro.git
@@ -335,6 +337,12 @@ export async function readMyDaily() {
 账号身份来自框架当前事件的 `UserKey`，不接受调用方传入的 `UserKey`、Token 或其他凭据。账号动作要求真实的应用调用上下文及聊天用户上下文；后台任务没有聊天用户时返回 `FORBIDDEN`，不会猜测账号。帮助和能力发现仍可在无用户上下文时使用。
 
 所有动作均标记为 `effect: 'read'`，有输入输出运行时校验，不产生写动作监听通知。超时、取消或卸载后会停止等待，并在后续请求前检查取消状态；已经发出的底层请求仍沿用现有 HTTP 超时。接口不开放登录、短信、凭据、绑定/解绑、签到或发送消息等操作。
+
+## 资源与存储约定
+
+- 随源码发布的图片、字体、样式等静态资源通过 `import` 引入，由 lvyjs 处理。
+- 运行时数据按原有存储类型使用 `@alemonjs/db`。Redis 使用 `getIoRedis()`，需要读写可变文件时使用 `createFileStore()`。仅在兼容旧数据等确有必要的场景保留原生 `fs`，并注明原因。
+- 登录会话、公告快照和签到防重复标记保留在进程内存中。QQ 登录二维码通过 AlemonJS 的 `useMedia()` 上传为当前会话的临时附件。
 
 ## 调试与检查
 
