@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kuro-release
+  group: plugin-release
   cancel-in-progress: false
 
 jobs:
@@ -26,13 +26,14 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ${{ inputs.runner-type }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: 发布到 release 分支并打标签
+          package-manager-cache: false
+      - name: 发布到 release 分支
         env:
           VERSION: ${{ inputs.version }}
           npm_config_registry: https://registry.npmjs.org
