@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-kuro",
-  "version": "0.0.28",
+  "version": "0.0.29",
   "description": "库洛-鸣潮",
   "author": "ningmengchongshui",
   "type": "module",
@@ -13,6 +13,32 @@
   "exports": {
     ".": "./lib/index.js",
     "./package": "./package.json"
+  },
+  "scripts": {
+    "dev": "npx lvy app.ts",
+    "app": "node index.js",
+    "view": "npx lvy app.ts --jsxp",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "eslint": "npm run lint:fix",
+    "lint": "eslint src --ext .ts,.tsx,.js --max-warnings=0",
+    "lint:fix": "eslint src --ext .ts,.tsx,.js --fix --max-warnings=0",
+    "format": "prettier --write .",
+    "check-format": "npm run format:check",
+    "format:check": "prettier --check .",
+    "precommit": "lint-staged",
+    "release": "npx --yes --package=alemonjs@2.1.152 alemonc publish",
+    "test:security": "node --test tests/security.test.mjs",
+    "test:help": "npm run build && node --test tests/help.test.mjs tests/markdown.test.mjs",
+    "test:panel": "npm run build && node --test tests/panel.test.mjs",
+    "test:stamina": "npm run build && node --test tests/stamina.test.mjs",
+    "test:explore": "npm run build && node --test tests/explore.test.mjs",
+    "test:calabash": "npm run build && node --test tests/calabash.test.mjs",
+    "test:tower": "npm run build && node --test tests/tower.test.mjs",
+    "test:period": "npm run build && node --test tests/period.test.mjs",
+    "test:coin": "npm run build && node --test tests/coin.test.mjs",
+    "test:sign": "npm run build && node --test tests/sign.test.mjs",
+    "test:announce": "npm run build && node --test tests/announce.test.mjs",
+    "test:expose": "npm run build && node --test tests/expose.test.mjs"
   },
   "keywords": [
     "alemonjs"
@@ -58,5 +84,5 @@
   "peerDependencies": {
     "alemonjs": "^2.1.124"
   },
-  "gitHead": "3782d54d401a6f6bd785841821257de4a883bbe2"
+  "gitHead": "4b7014655b5b0820754ecaf2f8cf250f0cc08aa3"
 }
