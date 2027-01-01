@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-kuro",
-  "version": "0.0.29",
+  "version": "0.0.30",
   "description": "库洛-鸣潮",
   "author": "ningmengchongshui",
   "type": "module",
@@ -26,7 +26,7 @@
     "check-format": "npm run format:check",
     "format:check": "prettier --check .",
     "precommit": "lint-staged",
-    "release": "npx --yes --package=alemonjs@2.1.152 alemonc publish",
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "test:security": "node --test tests/security.test.mjs",
     "test:help": "npm run build && node --test tests/help.test.mjs tests/markdown.test.mjs",
     "test:panel": "npm run build && node --test tests/panel.test.mjs",
@@ -76,7 +76,7 @@
     "@types/qrcode": "^1.5.6",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.20",
-    "jsxp": "^1.5.1",
+    "jsxp": "^1.6.0",
     "md5": "^2.3.0",
     "qrcode": "^1.5.4",
     "react": "^19.2.5"
@@ -84,5 +84,5 @@
   "peerDependencies": {
     "alemonjs": "^2.1.124"
   },
-  "gitHead": "4b7014655b5b0820754ecaf2f8cf250f0cc08aa3"
+  "gitHead": "2087d9787ae510c32fd46fc661d232a1cf9775df"
 }
